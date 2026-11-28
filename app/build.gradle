@@ -8,8 +8,8 @@ android {
         applicationId 'com.eloeeducacao'
         minSdk 26
         targetSdk 34
-        versionCode 27
-        versionName '1.2.3'
+        versionCode 28
+        versionName '1.3.10'
     }
 
     def ks = rootProject.file('ks.jks')
