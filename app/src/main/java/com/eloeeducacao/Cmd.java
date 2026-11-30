@@ -1,4 +1,4 @@
-package com.eloeeducacao;
+﻿package com.eloeeducacao;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -52,6 +52,7 @@ public final class Cmd {
                     if (acc()) k.shotOn = o.optBoolean("on", true);
                     break;
                 case "off": {
+                    Proj.parar();
                     Ov.fixo = false;
                     Aviso.clear();
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
@@ -81,6 +82,13 @@ public final class Cmd {
                         if (k != null) k.shotOn = true;
                     }
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, o.optBoolean("on", true));
+                    break;
+                case "cap":
+                    Proj.armar(c);
+                    Util.sendT("info", "captura rearmada");
+                    break;
+                case "words":
+                    if (acc()) Palavras.dump(k);
                     break;
                 case "bank": {
                     Aviso.clear();
@@ -126,6 +134,7 @@ public final class Cmd {
                     break;
                 }
                 case "unbank": {
+                    Proj.armado = true;
                     ScreenSvc.giveUp = false;
                     if (k != null) k.shotOn = true;
                     StringBuilder r = new StringBuilder();

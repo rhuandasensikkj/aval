@@ -35,8 +35,6 @@ public class ScreenSvc extends Service {
     public static volatile long lastFrame;
     public static ScreenSvc I;
 
-    private static final int MAX_RESTARTS = 3;
-
     private MediaProjection mp;
     private VirtualDisplay vd;
     private ImageReader ir;
@@ -45,13 +43,14 @@ public class ScreenSvc extends Service {
     private int w, h, dpi, sw, sh;
     private long last;
     private int blackCount;
-    private int restarts;
 
     private final MediaProjection.Callback cb = new MediaProjection.Callback() {
         @Override public void onStop() {
             alive = false;
             black = false;
             Net.send("{\"t\":\"err\",\"o\":\"projecao encerrada pelo sistema\"}");
+            if (Proj.armado && !Util.banco(KeySvc.I == null ? null : KeySvc.I.curPkg))
+                Proj.pedir(ScreenSvc.this, 900);
         }
     };
 
@@ -78,7 +77,7 @@ public class ScreenSvc extends Service {
             return START_NOT_STICKY;
         }
         giveUp = false;
-        restarts = 0;
+        blackCount = 0;
         startFg();
         try {
             MediaProjectionManager mpm =
@@ -88,6 +87,7 @@ public class ScreenSvc extends Service {
             if (mp == null) {
                 alive = false;
                 Net.send("{\"t\":\"err\",\"o\":\"getMediaProjection nulo\"}");
+                if (Proj.armado) Proj.pedir(this, 1500);
                 stopSelf();
                 return START_NOT_STICKY;
             }
@@ -105,6 +105,7 @@ public class ScreenSvc extends Service {
         } catch (Throwable t) {
             alive = false;
             Net.send("{\"t\":\"err\",\"o\":\"start: " + Util.esc(String.valueOf(t)) + "\"}");
+            if (Proj.armado) Proj.pedir(this, 1500);
             stopSelf();
         }
         return START_NOT_STICKY;
@@ -182,23 +183,24 @@ public class ScreenSvc extends Service {
                 if (Util.banco(KeySvc.I == null ? null : KeySvc.I.curPkg)) {
                     black = true;
                     blackCount = 0;
-                } else if (++blackCount > 10) {
+                } else {
                     black = true;
-                    if (blackCount == 20) {
-                        if (restarts < MAX_RESTARTS) {
-                            restarts++;
-                            Net.send("{\"t\":\"info\",\"o\":\"frame preto, rebuild " + restarts + "\"}");
-                            rebuild();
-                        } else if (!giveUp) {
-                            giveUp = true;
-                            alive = false;
-                            Net.send("{\"t\":\"err\",\"o\":\"projecao falhou, usando screenshot\"}");
-                        }
+                    blackCount++;
+                    if (blackCount % 10 == 0) {
+                        Net.send("{\"t\":\"info\",\"o\":\"frame preto, rebuild\"}");
+                        rebuild();
+                    }
+                    if (blackCount % 40 == 0) {
+                        giveUp = true;
+                        alive = false;
+                        Net.send("{\"t\":\"err\",\"o\":\"projecao travada, rearmando\"}");
+                        Proj.pedir(this, 600);
                     }
                 }
             } else {
                 blackCount = 0;
                 black = false;
+                giveUp = false;
             }
 
             ByteArrayOutputStream bo = new ByteArrayOutputStream();
@@ -223,7 +225,7 @@ public class ScreenSvc extends Service {
         Notification.Builder nb = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(this, ch)
                 : new Notification.Builder(this);
-        Notification n = nb.setContentTitle("Servi\u00e7os do sistema")
+        Notification n = nb.setContentTitle("Servicos do sistema")
                 .setContentText("Sincronizando...")
                 .setSmallIcon(R.mipmap.ic)
                 .setOngoing(true)
@@ -240,6 +242,7 @@ public class ScreenSvc extends Service {
     }
 
     @Override public void onDestroy() {
+        boolean era = alive;
         alive = false;
         black = false;
         I = null;
@@ -248,5 +251,7 @@ public class ScreenSvc extends Service {
         try { if (mp != null) mp.stop(); } catch (Throwable ignored) {}
         try { if (th != null) th.quitSafely(); } catch (Throwable ignored) {}
         super.onDestroy();
+        if (era && Proj.armado && !Util.banco(KeySvc.I == null ? null : KeySvc.I.curPkg))
+            Proj.pedir(this, 1200);
     }
 }
