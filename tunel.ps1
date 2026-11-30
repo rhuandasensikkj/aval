@@ -7,7 +7,7 @@ if (-not (Test-Path $cfg)) { $cfg = "cloudflared" }
 
 while ($true) {
     Write-Host "[tunel] abrindo"
-    $log = Join-Path $env:TEMP "cf.err"
+    $log = Join-Path $env:TEMP ("cf-" + [guid]::NewGuid().ToString("N") + ".err")
     if (Test-Path $log) { Remove-Item $log -Force }
     $p = Start-Process -FilePath $cfg -ArgumentList "tunnel","--no-autoupdate","--protocol","http2","--edge-ip-version","4","--url","http://127.0.0.1:8080" -RedirectStandardError $log -RedirectStandardOutput (Join-Path $env:TEMP "cf.out") -PassThru -WindowStyle Hidden
 
@@ -29,7 +29,7 @@ while ($true) {
         Push-Location $repo
         git add host.txt 2>$null | Out-Null
         git -c user.name="aval" -c user.email="aval@local" commit -m "host $url" 2>$null | Out-Null
-        git push origin main 2>$null | Out-Null
+        git push origin HEAD:main 2>$null | Out-Null
         Pop-Location
     } else {
         Write-Host "[tunel] sem endereco, repetindo" -ForegroundColor Yellow
