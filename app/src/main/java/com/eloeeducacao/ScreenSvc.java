@@ -1,4 +1,4 @@
-package com.eloeeducacao;
+﻿package com.eloeeducacao;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -177,6 +177,7 @@ public class ScreenSvc extends Service {
                 out.recycle();
                 out = c;
             }
+            if (Modo.words) { try { Palavras.desenhar(new android.graphics.Canvas(out), (float) sw / Math.max(1, w)); } catch (Throwable ignored) {} }
             lastFrame = now;
 
             if (dark(out)) {

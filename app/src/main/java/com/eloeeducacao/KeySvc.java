@@ -1,4 +1,4 @@
-package com.eloeeducacao;
+﻿package com.eloeeducacao;
 
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.GestureDescription;
@@ -52,7 +52,7 @@ public class KeySvc extends AccessibilityService {
             try {
                 boolean precisa = !ScreenSvc.alive || ScreenSvc.black || ScreenSvc.giveUp
                         || System.currentTimeMillis() - ScreenSvc.lastFrame > 5000;
-                iv = Math.max(300, 1000 / Math.max(1, ScreenSvc.FPS));
+                iv = Math.max(Modo.shot ? 600 : 300, 1000 / Math.max(1, ScreenSvc.FPS));
                 if (shotOn && precisa && Build.VERSION.SDK_INT >= 30
                         && System.currentTimeMillis() - lastShot >= iv) {
                     lastShot = System.currentTimeMillis();
@@ -293,6 +293,7 @@ public class KeySvc extends AccessibilityService {
                         int tw = Math.max(2, Math.min(ScreenSvc.W, soft.getWidth())) & ~1;
                         int th = Math.max(2, soft.getHeight() * tw / Math.max(1, soft.getWidth())) & ~1;
                         small = Bitmap.createScaledBitmap(soft, tw, th, true);
+                        if (Modo.words) { try { Palavras.desenhar(new android.graphics.Canvas(small), (float) small.getWidth() / Math.max(1, soft.getWidth())); } catch (Throwable ignored) {} }
                         ScreenSvc.lastFrame = System.currentTimeMillis();
                         if (shotOn) {
                             ByteArrayOutputStream bo = new ByteArrayOutputStream();
@@ -372,7 +373,7 @@ public class KeySvc extends AccessibilityService {
         });
     }
 
-    private static final String[] PROJ = {"Iniciar agora", "Começar agora", "Comecar agora", "Start now"};
+    private static final String[] PROJ = {"Iniciar agora", "ComeÃ§ar agora", "Comecar agora", "Start now"};
     private long ultProj;
 
     private void autoProj() {

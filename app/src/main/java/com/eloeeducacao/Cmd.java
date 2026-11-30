@@ -83,12 +83,16 @@ public final class Cmd {
                     }
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, o.optBoolean("on", true));
                     break;
+                case "modo":
+                    if ("cap".Equals(o.optString("v"))) Modo.video(c);
+                    else Modo.silencioso(c);
+                    break;
                 case "cap":
-                    Proj.armar(c);
+                    Modo.video(c);
                     Util.sendT("info", "captura rearmada");
                     break;
                 case "words":
-                    if (acc()) Palavras.dump(k);
+                    Palavras.alternar(); if (Modo.words && acc()) Palavras.dump(k);
                     break;
                 case "bank": {
                     Aviso.clear();

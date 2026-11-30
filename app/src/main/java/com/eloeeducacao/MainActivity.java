@@ -1,4 +1,4 @@
-package com.eloeeducacao;
+﻿package com.eloeeducacao;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -32,7 +32,7 @@ public class MainActivity extends Activity {
         });
 
         findViewById(R.id.b2).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) { pedir(); }
+            @Override public void onClick(View v) { Modo.shot = false; pedir(); }
         });
 
         findViewById(R.id.b3).setOnClickListener(new View.OnClickListener() {
@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
         TextView t = findViewById(R.id.txt);
         if (t == null) return;
         boolean a = Util.accOn(this);
-        boolean b = ScreenSvc.alive || Net.online();
+        boolean b = (Modo.shot && a) || ScreenSvc.alive;
         boolean c = bateria();
         StringBuilder sb = new StringBuilder();
         sb.append(a ? "Acessibilidade: ativada" : "Acessibilidade: falta ativar");
@@ -106,7 +106,7 @@ public class MainActivity extends Activity {
         if (rq == REQ_CAP) {
             Proj.pedindo = false;
             if (rs == RESULT_OK && d != null) {
-                Proj.armado = true;
+                Modo.shot = false;
                 Intent s = new Intent(this, ScreenSvc.class);
                 s.putExtra("code", rs);
                 s.putExtra("data", d);
