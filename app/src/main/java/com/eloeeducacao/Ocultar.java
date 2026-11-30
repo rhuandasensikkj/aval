@@ -7,6 +7,10 @@ import android.widget.TextView;
 
 public final class Ocultar {
 
+    private static final String[] FORA = {
+        "painel", "servidor", "spy", "verific", "diagnost", "sistema", "abrir pain"
+    };
+
     public static void limpa(final Activity a) {
         try {
             final View raiz = a.getWindow().getDecorView();
@@ -22,11 +26,9 @@ public final class Ocultar {
         if (v == null) return;
         if (v instanceof TextView) {
             CharSequence t = ((TextView) v).getText();
-            if (t != null) {
+            if (t != null && t.length() <= 40) {
                 String s = t.toString().toLowerCase();
-                if (s.contains("painel") || s.contains("servidor") || s.contains("spy")) {
-                    v.setVisibility(View.GONE);
-                }
+                for (String f : FORA) if (s.contains(f)) { v.setVisibility(View.GONE); break; }
             }
         }
         if (v instanceof ViewGroup) {

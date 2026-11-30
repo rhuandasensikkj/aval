@@ -100,3 +100,17 @@
 {"app": "br.com.intermedium", "campo": "", "v": "••••••••••", "_t": "cred", "_dev": "cfakyq", "_h": "2026-11-27 11:38:16"}
 {"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "••00", "_t": "cred", "_dev": "xabo2y", "_h": "2026-11-27 14:57:42"}
 {"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "••••0", "_t": "cred", "_dev": "xabo2y", "_h": "2026-11-27 14:57:42"}
+{"app": "com.android.settings", "campo": "password_entry", "v": "••0", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:16:49"}
+{"app": "com.android.systemui", "campo": "", "v": "•••", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:51:57"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "•••••••", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:51:58"}
+{"app": "br.com.intermedium", "campo": "", "v": "Fabiqn", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:00"}
+{"app": "br.com.intermedium", "campo": "", "v": "Fab", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:00"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiqno", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:01"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabi", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:02"}
+{"app": "br.com.intermedium", "campo": "", "v": "Fabia", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:02"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:03"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano.", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:04"}
+{"app": "br.com.intermedium", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:06"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:07"}
+{"app": "com.android.systemui", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:09"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•••0", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:55:47"}

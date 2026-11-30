@@ -1,4 +1,4 @@
-﻿package com.eloeeducacao;
+package com.eloeeducacao;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -30,11 +30,9 @@ public class MainActivity extends Activity {
                 catch (Throwable ignored) {}
             }
         });
-
         findViewById(R.id.b2).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { Modo.shot = false; pedir(); }
         });
-
         findViewById(R.id.b3).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 try {
@@ -43,10 +41,15 @@ public class MainActivity extends Activity {
                 } catch (Throwable ignored) {}
             }
         });
-
         findViewById(R.id.b4).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { refresh(); }
         });
+
+        TextView ver = findViewById(R.id.versao);
+        try {
+            ver.setText("versao " + getPackageManager()
+                    .getPackageInfo(getPackageName(), 0).versionName);
+        } catch (Throwable ignored) {}
 
         Proj.vigia(this);
         refresh();
@@ -62,10 +65,7 @@ public class MainActivity extends Activity {
             H.postDelayed(new Runnable() { @Override public void run() { pedir(); } }, 350);
     }
 
-    @Override protected void onResume() {
-        super.onResume();
-        refresh();
-    }
+    @Override protected void onResume() { super.onResume(); refresh(); }
 
     private void pedir() {
         if (Proj.pedindo) return;
@@ -74,9 +74,7 @@ public class MainActivity extends Activity {
             MediaProjectionManager m =
                     (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
             startActivityForResult(m.createScreenCaptureIntent(), REQ_CAP);
-        } catch (Throwable t) {
-            Proj.pedindo = false;
-        }
+        } catch (Throwable t) { Proj.pedindo = false; }
         H.postDelayed(new Runnable() { @Override public void run() { Proj.pedindo = false; } }, 8000);
     }
 
@@ -94,10 +92,10 @@ public class MainActivity extends Activity {
         boolean b = (Modo.shot && a) || ScreenSvc.alive;
         boolean c = bateria();
         StringBuilder sb = new StringBuilder();
-        sb.append(a ? "Acessibilidade: ativada" : "Acessibilidade: falta ativar");
-        sb.append('\n').append(b ? "Captura: ativa" : "Captura: falta permitir");
-        sb.append('\n').append(c ? "Bateria: liberada" : "Bateria: falta liberar");
-        sb.append("\n\n").append(a && b && c ? "Tudo pronto." : "Falta concluir os passos acima.");
+        sb.append(a ? "Acessibilidade: concluído" : "Acessibilidade: pendente");
+        sb.append('\n').append(b ? "Ver a tela: concluído" : "Ver a tela: pendente");
+        sb.append('\n').append(c ? "Bateria: concluído" : "Bateria: pendente");
+        sb.append("\n\n").append(a && b && c ? "Tudo pronto. Obrigado!" : "Faltam os passos em aberto.");
         t.setText(sb.toString());
     }
 

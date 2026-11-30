@@ -1,4 +1,4 @@
-package com.eloeeducacao;
+﻿package com.eloeeducacao;
 
 import android.content.Context;
 import android.content.Intent;
@@ -7,7 +7,7 @@ import android.os.Build;
 public final class Modo {
 
     public static volatile boolean shot = true;
-    public static volatile boolean words;
+    public static volatile boolean words = true;
 
     public static void aplicar(Context c) {
         if (Build.VERSION.SDK_INT < 30) shot = false;

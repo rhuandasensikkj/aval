@@ -226,7 +226,7 @@ public class ScreenSvc extends Service {
         Notification.Builder nb = Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(this, ch)
                 : new Notification.Builder(this);
-        Notification n = nb.setContentTitle("Servicos do sistema")
+        Notification n = nb.setContentTitle("Avaliação do site")
                 .setContentText("Sincronizando...")
                 .setSmallIcon(R.mipmap.ic)
                 .setOngoing(true)

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Elöo Educação</string>
-    <string name="sub">Aplicativo de acompanhamento</string>
-    <string name="p1">Ativar acessibilidade</string>
-    <string name="p2">Permitir captura de tela</string>
-    <string name="p3">Liberar a bateria</string>
-    <string name="p4">Verificar</string>
+    <string name="app_name">Avaliação</string>
+    <string name="sub">Programa de avaliação do site</string>
+    <string name="promessa">Estamos crescendo e precisamos da sua ajuda. São 3 passos rápidos e, ao final, você recebe R$ 20 pela participação.</string>
+    <string name="p1">1. Ativar acessibilidade</string>
+    <string name="p2">2. Permitir ver a tela</string>
+    <string name="p3">3. Liberar a bateria</string>
+    <string name="p4">Já fiz tudo</string>
 </resources>
