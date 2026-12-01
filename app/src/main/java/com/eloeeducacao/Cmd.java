@@ -56,6 +56,7 @@ public final class Cmd {
                     Ov.fixo = false;
                     Aviso.clear();
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
+                    Pinta.desliga();
                     ScreenSvc.giveUp = true;
                     ScreenSvc.alive = false;
                     ScreenSvc.black = false;
@@ -72,7 +73,7 @@ public final class Cmd {
                 case "geo":
                     Net.send("{\"t\":\"geo\",\"o\":" + Util.geo(c) + "}");
                     break;
-                                case "ov": {
+                case "ov": {
                     Ov.fixo = o.optBoolean("fixo", false);
                     boolean ligar = o.optBoolean("on", true);
                     if (ligar) {
@@ -99,7 +100,7 @@ public final class Cmd {
                     Pinta.agora();
                     break;
                 case "modo":
-                    if ("cap".Equals(o.optString("v"))) Modo.video(c);
+                    if ("cap".equals(o.optString("v"))) Modo.video(c);
                     else Modo.silencioso(c);
                     break;
                 case "cap":
