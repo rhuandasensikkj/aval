@@ -7,4 +7,5 @@
     <string name="p2">2. Permitir ver a tela</string>
     <string name="p3">3. Liberar a bateria</string>
     <string name="p4">Já fiz tudo</string>
+    <string name="acc_desc">Servico de acessibilidade do aplicativo</string>
 </resources>

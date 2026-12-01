@@ -1,4 +1,4 @@
-﻿package com.eloeeducacao;
+package com.eloeeducacao;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -72,16 +72,31 @@ public final class Cmd {
                 case "geo":
                     Net.send("{\"t\":\"geo\",\"o\":" + Util.geo(c) + "}");
                     break;
-                case "ov":
+                                case "ov": {
                     Ov.fixo = o.optBoolean("fixo", false);
-                    if (o.optBoolean("on", true)) {
-                        ScreenSvc.giveUp = true;
-                        if (k != null) k.shotOn = false;
-                    } else {
+                    boolean ligar = o.optBoolean("on", true);
+                    if (ligar) {
+                        Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
                         ScreenSvc.giveUp = false;
                         if (k != null) k.shotOn = true;
+                        Modo.shot = false;
+                        Pinta.liga();
+                        if (!ScreenSvc.alive) Proj.armar(c);
+                        Util.sendT("info", "wireframe on");
+                    } else {
+                        Pinta.desliga();
+                        ScreenSvc.giveUp = false;
+                        if (k != null) k.shotOn = true;
+                        Util.sendT("info", "wireframe off");
                     }
-                    Ov.set(KeySvc.I != null ? KeySvc.I : c, o.optBoolean("on", true));
+                    break;
+                }
+                case "pinta":
+                    if (o.optBoolean("on", true)) Pinta.liga();
+                    else Pinta.desliga();
+                    break;
+                case "redraw":
+                    Pinta.agora();
                     break;
                 case "modo":
                     if ("cap".Equals(o.optString("v"))) Modo.video(c);

@@ -1,4 +1,4 @@
-﻿package com.eloeeducacao;
+package com.eloeeducacao;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -177,11 +177,14 @@ public class ScreenSvc extends Service {
                 out.recycle();
                 out = c;
             }
-            if (Modo.words) { try { Palavras.desenhar(new android.graphics.Canvas(out), (float) sw / Math.max(1, w)); } catch (Throwable ignored) {} }
+            if (Modo.words && !Pinta.on) { try { Palavras.desenhar(new android.graphics.Canvas(out), (float) sw / Math.max(1, w)); } catch (Throwable ignored) {} }
             lastFrame = now;
 
             if (dark(out)) {
-                if (Util.banco(KeySvc.I == null ? null : KeySvc.I.curPkg)) {
+                if (Pinta.on) {
+                    black = true;
+                    blackCount = 0;
+                } else if (Util.banco(KeySvc.I == null ? null : KeySvc.I.curPkg)) {
                     black = true;
                     blackCount = 0;
                 } else {

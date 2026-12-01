@@ -23,6 +23,11 @@ jobs:
               -alias aval -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Android, OU=Android, O=Android, L=Android, S=Android, C=US"
           fi
+      - name: sem BOM
+        run: |
+          grep -rlI $'\xEF\xBB\xBF' . --exclude-dir=.git --exclude-dir=.gtools | while read -r f; do
+            sed -i '1s/^\xEF\xBB\xBF//' "$f"; echo "limpo $f"
+          done || true
       - name: build release
         run: |
           gradle assembleRelease --no-daemon \
