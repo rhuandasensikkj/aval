@@ -30,3 +30,8 @@ __pycache__/
 
 estado.txt
 bkp/
+tunel.err
+*.err
+.gtools/
+*.apk
+ks.jks
