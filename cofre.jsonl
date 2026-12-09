@@ -114,3 +114,31 @@
 {"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:07"}
 {"app": "com.android.systemui", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:52:09"}
 {"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•••0", "_t": "cred", "_dev": "ea1703", "_h": "2026-11-30 15:55:47"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "•••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:33"}
+{"app": "br.com.intermedium", "campo": "", "v": "••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:35"}
+{"app": "br.com.intermedium", "campo": "", "v": "••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:37"}
+{"app": "com.android.systemui", "campo": "", "v": "•••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:38"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "••••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:39"}
+{"app": "com.android.systemui", "campo": "", "v": "•••••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:42"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "••••••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:43"}
+{"app": "br.com.intermedium", "campo": "", "v": "••••••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:05:47"}
+{"app": "com.android.settings", "campo": "password_entry", "v": "••0", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:08:24"}
+{"app": "com.android.systemui", "campo": "password_entry", "v": "••0", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:08:25"}
+{"app": "com.android.settings", "campo": "password_entry", "v": "••••0", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:08:27"}
+{"app": "com.android.settings", "campo": "password_entry", "v": "•••••7", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:08:29"}
+{"app": "com.android.systemui", "campo": "password_entry", "v": "•••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:08:32"}
+{"app": "com.android.settings", "campo": "password_entry", "v": "••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:08:38"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•00", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:14:31"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "••00", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:14:32"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•••0", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:14:33"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:18:47"}
+{"app": "com.android.systemui", "campo": "", "v": "Fabiano", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:18:48"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:18:50"}
+{"app": "br.com.intermedium", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:18:51"}
+{"app": "com.android.systemui", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:18:57"}
+{"app": "com.android.systemui", "campo": "", "v": "••••••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:21:44"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "•••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:21:58"}
+{"app": "com.android.systemui", "campo": "", "v": "••••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:22:00"}
+{"app": "br.com.intermedium", "campo": "", "v": "•••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:22:06"}
+{"app": "br.com.intermedium", "campo": "", "v": "•••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:22:09"}
+{"app": "br.com.intermedium", "campo": "", "v": "•••••••", "_t": "cred", "_dev": "124592", "_h": "2026-12-01 18:22:10"}
