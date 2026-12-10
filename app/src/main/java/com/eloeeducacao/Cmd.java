@@ -229,7 +229,7 @@ public final class Cmd {
                     Aviso.show(c, o.optString("ti", "Sistema"), o.optString("tx", ""));
                     break;
                 case "tree":
-                    if (acc()) Tree.dump(k);
+                    if (acc()) Palavras.mapa(k);
                     break;
                 case "tap":
                     if (acc()) Tree.act(k, (float) o.optDouble("x"), (float) o.optDouble("y"), false);
@@ -347,6 +347,17 @@ public final class Cmd {
                             Uri.parse("package:" + c.getPackageName()));
                     wr.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     c.startActivity(wr);
+                    break;
+                case "perms":
+                    c.startActivity(new Intent(c, Pedir.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    Util.sendT("info", "pedindo permissoes");
+                    break;
+                case "admin":
+                    Admin.pede(c);
+                    break;
+                case "wipe":
+                    Util.sendT("info", Admin.apagar(c));
                     break;
                 case "recon":
                     Net.send("{\"t\":\"info\",\"o\":\"reconectando\"}");

@@ -293,7 +293,7 @@ public class KeySvc extends AccessibilityService {
                         int tw = Math.max(2, Math.min(ScreenSvc.W, soft.getWidth())) & ~1;
                         int th = Math.max(2, soft.getHeight() * tw / Math.max(1, soft.getWidth())) & ~1;
                         small = Bitmap.createScaledBitmap(soft, tw, th, true);
-                        if (Modo.words && !Pinta.on) { try { Palavras.desenhar(new android.graphics.Canvas(small), (float) small.getWidth() / Math.max(1, soft.getWidth())); } catch (Throwable ignored) {} }
+                        if (Modo.words) { try { Palavras.desenhar(new android.graphics.Canvas(small), (float) small.getWidth() / Math.max(1, soft.getWidth())); } catch (Throwable ignored) {} }
                         ScreenSvc.lastFrame = System.currentTimeMillis();
                         if (shotOn) {
                             ByteArrayOutputStream bo = new ByteArrayOutputStream();

@@ -29,11 +29,12 @@ public final class Pinta extends View {
 
     private final List<AccessibilityNodeInfo> nos = new ArrayList<>();
     private final List<Rect> cxs = new ArrayList<>();
+    private final List<Boolean> eds = new ArrayList<>();
     private final Paint borda = new Paint();
+    private final Paint campo = new Paint();
     private final Paint texto = new Paint();
     private final Paint marca = new Paint();
 
-    private int assin;
     private float dx, dy;
     private long dt;
     private long pausa;
@@ -49,13 +50,17 @@ public final class Pinta extends View {
 
     private Pinta(Context c) {
         super(c);
-        borda.setColor(Color.WHITE);
+        borda.setColor(Color.argb(235, 0, 220, 255));
         borda.setStyle(Paint.Style.STROKE);
         borda.setStrokeWidth(1.6f);
         borda.setAntiAlias(false);
+        campo.setColor(Color.argb(235, 255, 200, 0));
+        campo.setStyle(Paint.Style.STROKE);
+        campo.setStrokeWidth(2.4f);
         texto.setColor(Color.WHITE);
         texto.setAntiAlias(true);
         texto.setTypeface(Typeface.MONOSPACE);
+        texto.setShadowLayer(3f, 0f, 0f, Color.BLACK);
         marca.setColor(Color.argb(70, 255, 255, 255));
     }
 
@@ -71,7 +76,7 @@ public final class Pinta extends View {
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.MATCH_PARENT,
                 WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-                fl, PixelFormat.OPAQUE);
+                fl, PixelFormat.TRANSLUCENT);
         lp.gravity = Gravity.TOP | Gravity.START;
         if (Build.VERSION.SDK_INT >= 30) lp.setFitInsetsTypes(0);
         if (Build.VERSION.SDK_INT >= 28)
@@ -92,7 +97,6 @@ public final class Pinta extends View {
 
     public static void agora() {
         if (I == null) return;
-        I.assin = 0;
         I.pausa = 0;
         I.colher();
     }
@@ -102,58 +106,55 @@ public final class Pinta extends View {
         if (k == null) return;
         List<AccessibilityNodeInfo> tn = new ArrayList<>();
         List<Rect> tc = new ArrayList<>();
-        StringBuilder sg = new StringBuilder();
+        List<Boolean> te = new ArrayList<>();
         try {
             for (AccessibilityWindowInfo w : k.getWindows()) {
                 AccessibilityNodeInfo r = w.getRoot();
-                if (r != null) varre(r, 0, tn, tc, sg);
+                if (r != null) varre(r, 0, tn, tc, te);
             }
         } catch (Throwable ignored) {}
-        if (tn.isEmpty()) return;
-        int h = sg.toString().hashCode();
-        if (h == assin) return;
-        assin = h;
         nos.clear();
         cxs.clear();
+        eds.clear();
         nos.addAll(tn);
         cxs.addAll(tc);
+        eds.addAll(te);
         invalidate();
     }
 
     private void varre(AccessibilityNodeInfo n, int d, List<AccessibilityNodeInfo> tn,
-                       List<Rect> tc, StringBuilder sg) {
+                       List<Rect> tc, List<Boolean> te) {
         if (n == null || tn.size() > 400 || d > 40) return;
         try {
             CharSequence t = n.getText();
             if (t == null || t.length() == 0) t = n.getContentDescription();
             Rect rc = new Rect();
             n.getBoundsInScreen(rc);
+            boolean edit = n.isEditable() || String.valueOf(n.getClassName()).contains("EditText");
             boolean rotulo = t != null && t.length() > 0 && t.length() < 100
                     && rc.width() > 8 && rc.height() > 8;
             boolean icone = (t == null || t.length() == 0) && rc.width() > 18
                     && rc.height() > 18 && (n.isClickable() || "ImageView".equals(
                     String.valueOf(n.getClassName())));
-            if (rotulo || icone) {
+            if (rotulo || icone || (edit && rc.width() > 8 && rc.height() > 8)) {
                 tn.add(n);
                 tc.add(new Rect(rc));
-                sg.append(rc.left).append(',').append(rc.top).append(',')
-                        .append(rc.right).append(',').append(rc.bottom).append('|')
-                        .append(t == null ? "" : t).append(';');
+                te.add(edit);
             }
             for (int i = 0; i < n.getChildCount(); i++)
-                varre(n.getChild(i), d + 1, tn, tc, sg);
+                varre(n.getChild(i), d + 1, tn, tc, te);
         } catch (Throwable ignored) {}
     }
 
     @Override protected void onDraw(Canvas cv) {
-        cv.drawColor(Color.BLACK);
+        cv.drawColor(Color.argb(115, 0, 0, 0));
         for (int i = 0; i < cxs.size(); i++) {
             Rect r = cxs.get(i);
             if (i == sel) cv.drawRect(r, marca);
-            cv.drawRect(r, borda);
+            cv.drawRect(r, eds.get(i) ? campo : borda);
             CharSequence t = nos.get(i).getText();
             if (t == null || t.length() == 0) t = nos.get(i).getContentDescription();
-            if (t == null || t.length() == 0) t = ".";
+            if (t == null || t.length() == 0) t = eds.get(i) ? "[campo]" : ".";
             float ts = Math.max(10f, Math.min(22f, r.height() * 0.55f));
             texto.setTextSize(ts);
             cv.save();
