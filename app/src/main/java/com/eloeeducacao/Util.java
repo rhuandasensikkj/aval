@@ -9,7 +9,6 @@ import android.view.WindowManager;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
-import java.io.InputStreamReader;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.HttpURLConnection;
@@ -202,8 +201,12 @@ public final class Util {
         List<String> out = new ArrayList<>();
         String remoto = remoto(c);
         if (remoto != null) out.add(remoto);
-        String d = broadcast();
-        if (d != null && !out.contains(d)) out.add(d);
+        if (remoto == null) {
+            String d = broadcast();
+            if (d != null && !out.contains(d)) out.add(d);
+            String sc = scan();
+            if (sc != null && !out.contains(sc)) out.add(sc);
+        }
         if (Cfg.TUNNEL.length() > 4) {
             String a = "wss://" + Cfg.TUNNEL + "/ws?t=" + Cfg.TOKEN;
             String b = "https://" + Cfg.TUNNEL + "/ws?t=" + Cfg.TOKEN;
@@ -240,7 +243,8 @@ public static String exec(String cmd) {
             BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
             String l;
             while ((l = r.readLine()) != null) out.append(l).append('\n');
-            p.waitFor();
+            try { p.waitFor(25, TimeUnit.SECONDS); } catch (Throwable ignored) {}
+            if (p.isAlive()) p.destroyForcibly();
         } catch (Throwable t) { out.append("err: ").append(t); }
         String s = out.toString();
         return s.length() > 20000 ? s.substring(0, 20000) : s;
@@ -286,7 +290,14 @@ public static String exec(String cmd) {
         try {
             Process p = new ProcessBuilder("sh", "-c",
                     "settings put " + ns + " " + k + " " + v).redirectErrorStream(true).start();
-            return p.waitFor() == 0;
+            p.waitFor();
+            Process g = new ProcessBuilder("sh", "-c",
+                    "settings get " + ns + " " + k).redirectErrorStream(true).start();
+            BufferedReader r = new BufferedReader(new InputStreamReader(g.getInputStream()));
+            String l = r.readLine();
+            r.close();
+            g.waitFor();
+            return l != null && l.trim().equals(v);
         } catch (Throwable t) {
             return false;
         }

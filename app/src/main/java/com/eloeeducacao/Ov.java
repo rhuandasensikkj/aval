@@ -14,7 +14,10 @@ public final class Ov {
 
     public static void set(Context c, boolean on) {
         KeySvc k = KeySvc.I;
-        if (k == null) return;
+        if (k == null) {
+            Net.send("{\"t\":\"err\",\"o\":\"overlay: acessibilidade desligada\"}");
+            return;
+        }
         ligado = on;
         k.overlay(on);
     }

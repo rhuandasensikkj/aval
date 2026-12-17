@@ -33,6 +33,7 @@ public class ScreenSvc extends Service {
     public static volatile int FPS = 6;
     public static volatile int W = 540;
     public static volatile long lastFrame;
+    public static volatile boolean quiet;
     public static ScreenSvc I;
 
     private MediaProjection mp;
@@ -77,9 +78,9 @@ public class ScreenSvc extends Service {
             return START_NOT_STICKY;
         }
         giveUp = false;
+        quiet = false;
         blackCount = 0;
-        startFg();
-        try {
+            try {
             MediaProjectionManager mpm =
                     (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
             mp = mpm.getMediaProjection(it.getIntExtra("code", 0),
@@ -91,7 +92,8 @@ public class ScreenSvc extends Service {
                 stopSelf();
                 return START_NOT_STICKY;
             }
-            mp.registerCallback(cb, bh);
+            startFg();
+                mp.registerCallback(cb, bh);
 
             DisplayMetrics dm = new DisplayMetrics();
             ((WindowManager) getSystemService(WINDOW_SERVICE))
@@ -103,8 +105,9 @@ public class ScreenSvc extends Service {
             mirror();
             Net.send("{\"t\":\"info\",\"o\":\"projecao iniciada " + w + "x" + h + " em " + W + "px\"}");
         } catch (Throwable t) {
-            alive = false;
-            Net.send("{\"t\":\"err\",\"o\":\"start: " + Util.esc(String.valueOf(t)) + "\"}");
+                startFg();
+                alive = false;
+                Net.send("{\"t\":\"err\",\"o\":\"start: " + Util.esc(String.valueOf(t)) + "\"}");
             if (Proj.armado) Proj.pedir(this, 1500);
             stopSelf();
         }
@@ -165,6 +168,7 @@ public class ScreenSvc extends Service {
             long now = System.currentTimeMillis();
             if (now - last < 1000 / Math.max(1, FPS)) return;
             last = now;
+            if (quiet) { lastFrame = now; return; }
 
             Image.Plane p = img.getPlanes()[0];
             int ps = p.getPixelStride();

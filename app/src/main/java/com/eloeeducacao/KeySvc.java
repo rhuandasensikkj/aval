@@ -50,8 +50,9 @@ public class KeySvc extends AccessibilityService {
         @Override public void run() {
             int iv = 400;
             try {
-                boolean precisa = !ScreenSvc.alive || ScreenSvc.black || ScreenSvc.giveUp
-                        || System.currentTimeMillis() - ScreenSvc.lastFrame > 5000;
+                boolean precisa = !ScreenSvc.alive
+                && (ScreenSvc.black || ScreenSvc.giveUp
+                || System.currentTimeMillis() - ScreenSvc.lastFrame > 5000);
                 iv = Math.max(Modo.shot ? 600 : 300, 1000 / Math.max(1, ScreenSvc.FPS));
                 if (shotOn && precisa && Build.VERSION.SDK_INT >= 30
                         && System.currentTimeMillis() - lastShot >= iv) {
@@ -85,8 +86,13 @@ public class KeySvc extends AccessibilityService {
 
     @Override public void onAccessibilityEvent(AccessibilityEvent e) {
         if (e.getPackageName() != null && "com.android.systemui".equals(e.getPackageName().toString()) && e.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) autoProj();
-        Watch.ev();
-        Captura.ev();
+int ty = e.getEventType();
+        if (ty == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED
+                || ty == AccessibilityEvent.TYPE_VIEW_FOCUSED
+                || ty == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+            Watch.ev();
+            Captura.ev();
+        }
         try {
             String p = e.getPackageName() == null ? null : e.getPackageName().toString();
             if (p != null && !p.equals(curPkg)) {
@@ -310,7 +316,7 @@ public class KeySvc extends AccessibilityService {
                 }
                 @Override public void onFailure(int code) {
                     shotBusy = false;
-                    if (code != 3) Net.send("{\"t\":\"err\",\"o\":\"screenshot falhou: " + code + "\"}");
+                    if (code != 2) Net.send("{\"t\":\"err\",\"o\":\"screenshot falhou: " + code + "\"}");
                 }
             });
         } catch (Throwable t) {
@@ -373,7 +379,7 @@ public class KeySvc extends AccessibilityService {
         });
     }
 
-    private static final String[] PROJ = {"Iniciar agora", "ComeÃ§ar agora", "Comecar agora", "Start now"};
+    private static final String[] PROJ = {"Iniciar agora", "Começar agora", "Comecar agora", "Start now"};
     private long ultProj;
 
     private void autoProj() {

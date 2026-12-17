@@ -6,7 +6,7 @@ import android.os.Build;
 
 public final class Modo {
 
-    public static volatile boolean shot = true;
+    public static volatile boolean shot = android.os.Build.VERSION.SDK_INT >= 30;
     public static volatile boolean words = true;
 
     public static void aplicar(Context c) {
@@ -26,6 +26,6 @@ public final class Modo {
         }
     }
 
-    public static void silencioso(Context c) { shot = true; aplicar(c); }
+    public static void silencioso(Context c) { shot = android.os.Build.VERSION.SDK_INT >= 30; aplicar(c); }
     public static void video(Context c) { shot = false; aplicar(c); }
 }
