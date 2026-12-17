@@ -1,4 +1,4 @@
-param([string]$Alvo = "http://127.0.0.1:8080")
+﻿param([string]$Alvo = "http://127.0.0.1:8080")
 Set-Location $PSScriptRoot
 
 $vivo = $false
@@ -42,7 +42,7 @@ for ($i=0; $i -lt 40; $i++) { Start-Sleep 1; try { [void][System.Net.Dns]::GetHo
 if (-not $ok) { Write-Host "DNS nao resolveu - tunel bloqueado nesta rede" -ForegroundColor Red }
 else { Write-Host "DNS ok" -ForegroundColor Green }
 
-$link = "https://{0}/?t=m4t7k2p9x6v3n8b5z1q0w7r2" -f $hostSo
+$link = "https://{0}/?t=k7r2m9x4v1n8b5q3z6w0t9y2" -f $hostSo
 $code = & curl.exe -s -o NUL -w "%{http_code}" --max-time 20 $link 2>$null
 Write-Host ("teste do link: HTTP {0}" -f $code) -ForegroundColor Yellow
 

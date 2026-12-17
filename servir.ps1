@@ -1,7 +1,7 @@
 $repo = $PSScriptRoot
 Set-Location $repo
 $tf = Join-Path $repo "token.txt"
-if (-not (Test-Path $tf)) { Set-Content $tf "3f7cm0ygvhr5w8" -NoNewline -Encoding ascii }
+if (-not (Test-Path $tf)) { Set-Content $tf "k7r2m9x4v1n8b5q3z6w0t9y2" -NoNewline -Encoding ascii }
 $env:AVAL_TOKEN = (Get-Content $tf -Raw).Trim()
 
 Get-Process python, py, cloudflared -ErrorAction SilentlyContinue | Stop-Process -Force

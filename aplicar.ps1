@@ -1,4 +1,4 @@
-param([string]$Repo = "", [switch]$Push)
+﻿param([string]$Repo = "", [switch]$Push)
 
 $ErrorActionPreference = "Stop"
 if (-not $Repo) { $Repo = (Get-Location).Path }
@@ -496,7 +496,7 @@ Grava "server.py" @'
 import asyncio, json, os, socket, time
 from aiohttp import web, WSMsgType
 
-TOKEN = os.environ.get("AVAL_TOKEN", "m4t7k2p9x6v3n8b5z1q0w7r2")
+TOKEN = os.environ.get("AVAL_TOKEN", "k7r2m9x4v1n8b5q3z6w0t9y2")
 DEVS = {}
 VIEW = {}
 BUSY = set()
@@ -817,7 +817,7 @@ while ($true) {
         git -c user.name="aval" -c user.email="aval@local" commit -m "host $url" | Out-Null
         git push origin main | Out-Null
         Pop-Location
-        Write-Host "[tunel] painel: https://$url/?t=m4t7k2p9x6v3n8b5z1q0w7r2"
+        Write-Host "[tunel] painel: https://$url/?t=k7r2m9x4v1n8b5q3z6w0t9y2"
     } else {
         Write-Host "[tunel] sem URL, repetindo" -ForegroundColor Yellow
     }
@@ -835,7 +835,7 @@ if (-not $py) { Write-Host "python nao encontrado no PATH" -ForegroundColor Red;
 Start-Process -FilePath $py.Source -ArgumentList "server.py" -WorkingDirectory $repo
 Start-Sleep -Seconds 2
 Start-Process -FilePath "powershell" -ArgumentList "-NoExit","-ExecutionPolicy","Bypass","-File","$repo\tunel.ps1" -WorkingDirectory $repo
-Write-Host "local: http://localhost:8080/?t=m4t7k2p9x6v3n8b5z1q0w7r2"
+Write-Host "local: http://localhost:8080/?t=k7r2m9x4v1n8b5q3z6w0t9y2"
 '@
 
 Write-Host "`n[2/6] recursos do app" -ForegroundColor Cyan
@@ -1494,7 +1494,7 @@ Pronto. Falta so o que o script nao pode fazer sozinho:
    ative acessibilidade e sobreposicao.
 
 4) No PC: .\servir.ps1  -> pegue o host do host.txt
-   e abra https://HOST/?t=m4t7k2p9x6v3n8b5z1q0w7r2
+   e abra https://HOST/?t=k7r2m9x4v1n8b5q3z6w0t9y2
 
 5) Teste: toque no canto superior esquerdo (o marcador tem que cair
    exatamente ali), arvore (L e abrir app), teclado ao vivo,
