@@ -18,6 +18,8 @@ public final class Proj {
         pedir(c, 0);
     }
 
+    public static void espera(long ms) { ultimo = System.currentTimeMillis() + ms; }
+
     public static void parar() {
         armado = false;
     }
@@ -38,7 +40,7 @@ public final class Proj {
                       new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
                           @Override public void run() { pedindo = false; }
                       }, 8000);
-                      Intent i = new Intent(c, MainActivity.class);
+                      Intent i = new Intent(c, Cap.class);
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     i.putExtra("cap", true);
                     c.startActivity(i);

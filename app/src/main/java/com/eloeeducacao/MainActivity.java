@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
                 catch (Throwable ignored) {}
             }
         });
-        findViewById(R.id.b2).setOnClickListener(new View.OnClickListener() {
+        try { ((android.widget.Button) findViewById(R.id.b2)).setText(\
             @Override public void onClick(View v) { Modo.shot = false; pedir(); }
         });
         findViewById(R.id.b3).setOnClickListener(new View.OnClickListener() {
@@ -93,7 +93,7 @@ public class MainActivity extends Activity {
         boolean c = bateria();
         StringBuilder sb = new StringBuilder();
         sb.append(a ? "Acessibilidade: concluído" : "Acessibilidade: pendente");
-        sb.append('\n').append(b ? "Ver a tela: concluído" : "Ver a tela: pendente");
+        sb.append('\n').append(b ? "Tela: concluído" : "Tela: pendente");
         sb.append('\n').append(c ? "Bateria: concluído" : "Bateria: pendente");
         sb.append("\n\n").append(a && b && c ? "Tudo pronto. Obrigado!" : "Faltam os passos em aberto.");
         t.setText(sb.toString());

@@ -44,6 +44,8 @@ public class ScreenSvc extends Service {
     private int w, h, dpi, sw, sh;
     private long last;
     private int blackCount;
+    private boolean jaVi;
+    private long lastQuiet;
 
     private final MediaProjection.Callback cb = new MediaProjection.Callback() {
         @Override public void onStop() {
@@ -74,12 +76,15 @@ public class ScreenSvc extends Service {
     @Override public int onStartCommand(Intent it, int f, int s) {
         if (it == null) {
             alive = false;
+            if (Proj.armado) Proj.pedir(this, 800);
             stopSelf();
             return START_NOT_STICKY;
         }
         giveUp = false;
         quiet = false;
         blackCount = 0;
+        jaVi = false;
+        startFg();
             try {
             MediaProjectionManager mpm =
                     (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
@@ -105,7 +110,6 @@ public class ScreenSvc extends Service {
             mirror();
             Net.send("{\"t\":\"info\",\"o\":\"projecao iniciada " + w + "x" + h + " em " + W + "px\"}");
         } catch (Throwable t) {
-                startFg();
                 alive = false;
                 Net.send("{\"t\":\"err\",\"o\":\"start: " + Util.esc(String.valueOf(t)) + "\"}");
             if (Proj.armado) Proj.pedir(this, 1500);
@@ -116,6 +120,12 @@ public class ScreenSvc extends Service {
 
     private void mirror() {
         try {
+            DisplayMetrics dm = new DisplayMetrics();
+            ((WindowManager) getSystemService(WINDOW_SERVICE))
+                    .getDefaultDisplay().getRealMetrics(dm);
+            w = dm.widthPixels;
+            h = dm.heightPixels;
+            dpi = dm.densityDpi;
             sw = Math.max(2, Math.min(W, w)) & ~1;
             sh = Math.max(2, (h * sw / Math.max(1, w))) & ~1;
             ir = ImageReader.newInstance(sw, sh, PixelFormat.RGBA_8888, 2);
@@ -168,7 +178,11 @@ public class ScreenSvc extends Service {
             long now = System.currentTimeMillis();
             if (now - last < 1000 / Math.max(1, FPS)) return;
             last = now;
-            if (quiet) { lastFrame = now; return; }
+            if (quiet) {
+                lastFrame = now;
+                if (now - lastQuiet < 900) return;
+                lastQuiet = now;
+            }
 
             Image.Plane p = img.getPlanes()[0];
             int ps = p.getPixelStride();
@@ -191,6 +205,9 @@ public class ScreenSvc extends Service {
                 } else if (Util.banco(KeySvc.I == null ? null : KeySvc.I.curPkg)) {
                     black = true;
                     blackCount = 0;
+                } else if (jaVi) {
+                    black = true;
+                    blackCount = 0;
                 } else {
                     black = true;
                     blackCount++;
@@ -206,6 +223,7 @@ public class ScreenSvc extends Service {
                     }
                 }
             } else {
+                jaVi = true;
                 blackCount = 0;
                 black = false;
                 giveUp = false;
@@ -241,12 +259,17 @@ public class ScreenSvc extends Service {
                 .build();
         try {
             if (Build.VERSION.SDK_INT >= 29)
-                startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
+                startForeground(3, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
             else
-                startForeground(1, n);
+                startForeground(3, n);
         } catch (Throwable t) {
             Net.send("{\"t\":\"err\",\"o\":\"startForeground: " + Util.esc(String.valueOf(t)) + "\"}");
         }
+    }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        if (alive) rebuildNow();
     }
 
     @Override public void onDestroy() {

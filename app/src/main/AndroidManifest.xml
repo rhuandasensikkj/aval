@@ -74,7 +74,7 @@
             android:excludeFromRecents="true"
 
             android:taskAffinity=""
-            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />`n`n        <activity`n            android:name=".Cap"`n            android:exported="false"`n            android:excludeFromRecents="true"`n            android:noHistory="true"`n            android:taskAffinity=""`n            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 
         <service
             android:name=".NetSvc"
