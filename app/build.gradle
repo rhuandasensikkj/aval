@@ -1,4 +1,4 @@
-﻿plugins { id 'com.android.application' }
+plugins { id 'com.android.application' }
 
 android {
     namespace 'com.eloeeducacao'
@@ -9,7 +9,7 @@ android {
         minSdk 26
         targetSdk 34
         versionCode 42
-        versionName '1.5.7'
+        versionName '1.5.8'
     }
 
     def ks = rootProject.file('ks.jks')
