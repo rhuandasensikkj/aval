@@ -41,8 +41,9 @@ public class Cap extends Activity {
                 else startService(s);
             } catch (Throwable ignored) {}
             if (KeySvc.I != null) KeySvc.I.shotOn = true;
+            Proj.zerar();
         } else {
-            Proj.espera(15000);
+            Proj.recuo();
         }
         finish();
     }

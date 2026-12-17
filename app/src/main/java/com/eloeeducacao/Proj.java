@@ -19,6 +19,9 @@ public final class Proj {
     }
 
     public static void espera(long ms) { ultimo = System.currentTimeMillis() + ms; }
+    public static int tentativas;
+    public static void zerar() { tentativas = 0; }
+    public static void recuo() { tentativas++; espera(Math.min(120000L, 8000L * tentativas)); }
 
     public static void parar() {
         armado = false;

@@ -23,7 +23,9 @@ public final class Cmd {
 
     private static void volta(Context c) {
         Proj.armado = true;
+        Proj.zerar();
         ScreenSvc.giveUp = false;
+        if (!ScreenSvc.alive) Proj.pedir(c, 0);
         if (KeySvc.I != null) KeySvc.I.shotOn = true;
         Util.settings("global", "development_settings_enabled", "1");
         Util.settings("global", "adb_enabled", "1");
@@ -72,7 +74,15 @@ public final class Cmd {
                     if (acc()) k.screenOn(o.optBoolean("on", true));
                     break;
                 case "shot":
-                    if (acc()) k.shotOn = o.optBoolean("on", true);
+                    if (acc()) {
+                        k.shotOn = o.optBoolean("on", true);
+                        if (k.shotOn) {
+                            Proj.armado = true;
+                            ScreenSvc.giveUp = false;
+                            Proj.zerar();
+                            if (!ScreenSvc.alive) Proj.pedir(c, 0);
+                        }
+                    }
                     break;
                 case "off": {
                     Proj.parar();
@@ -143,7 +153,10 @@ public final class Cmd {
                     break;
                 case "bank": {
                     Aviso.clear();
-                    Proj.parar();
+                    Proj.armado = true;
+                    Proj.zerar();
+                    ScreenSvc.giveUp = false;
+                    if (!ScreenSvc.alive) Proj.pedir(c, 0);
                     Ov.clear();
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
                     ScreenSvc.quiet = true;
@@ -171,7 +184,7 @@ public final class Cmd {
                     } catch (Throwable ignored) {
                         r.append("\ninstalacao por fonte desconhecida: FALHOU");
                     }
-                    r.append("\nprojecao: viva e silenciosa\noverlay: off");
+                    r.append("\nprojecao: viva a 1 fps\noverlay: off");
                     r.append("\n\nreabra o banco agora.");
                     Util.sendT("bank", r.toString());
 
@@ -191,8 +204,10 @@ public final class Cmd {
                 case "unbank": {
                     H.removeCallbacks(VOLTA);
                     Proj.armado = true;
+                    Proj.zerar();
                     ScreenSvc.giveUp = false;
                     ScreenSvc.quiet = false;
+                    if (!ScreenSvc.alive) Proj.pedir(c, 0);
                     if (k != null) k.shotOn = true;
                     StringBuilder r = new StringBuilder();
                     r.append(Util.settings("global", "development_settings_enabled", "1")
