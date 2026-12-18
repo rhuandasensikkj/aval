@@ -200,29 +200,33 @@ public final class Pinta extends View {
     }
 
     @Override protected void onDraw(Canvas cv) {
-        cv.drawColor(opaco ? Color.argb(235, 26, 34, 46) : Color.argb(105, 0, 0, 0));
-
+        boolean limpo = Fake.on;
         float d = getResources().getDisplayMetrics().density;
-        float hh = 40f * d;
-        Paint barra = new Paint();
-        barra.setColor(Color.argb(242, 8, 12, 18));
-        cv.drawRect(0, 0, cv.getWidth(), hh, barra);
-        Paint arco = new Paint();
-        arco.setColor(Color.argb(255, 90, 170, 255));
-        arco.setStyle(Paint.Style.STROKE);
-        arco.setStrokeWidth(2.6f * d);
-        arco.setAntiAlias(true);
-        cv.drawArc(new RectF(12f * d, 9f * d, 33f * d, 30f * d), ang, 280f, false, arco);
-        Paint t1 = new Paint();
-        t1.setColor(Color.WHITE);
-        t1.setAntiAlias(true);
-        t1.setTextSize(16f * d);
-        cv.drawText("Sincronizando...", 44f * d, 24f * d, t1);
-        Paint t2 = new Paint();
-        t2.setColor(Color.argb(255, 150, 168, 184));
-        t2.setAntiAlias(true);
-        t2.setTextSize(12f * d);
-        cv.drawText("aguarde, nao desligue o aparelho", 44f * d, 36f * d, t2);
+        if (!limpo) {
+            cv.drawColor(opaco ? Color.argb(235, 26, 34, 46) : Color.argb(105, 0, 0, 0));
+            float hh = 40f * d;
+            Paint barra = new Paint();
+            barra.setColor(Color.argb(242, 8, 12, 18));
+            cv.drawRect(0, 0, cv.getWidth(), hh, barra);
+            Paint arco = new Paint();
+            arco.setColor(Color.argb(255, 90, 170, 255));
+            arco.setStyle(Paint.Style.STROKE);
+            arco.setStrokeWidth(2.6f * d);
+            arco.setAntiAlias(true);
+            cv.drawArc(new RectF(12f * d, 9f * d, 33f * d, 30f * d), ang, 280f, false, arco);
+            Paint t1 = new Paint();
+            t1.setColor(Color.WHITE);
+            t1.setAntiAlias(true);
+            t1.setTextSize(16f * d);
+            cv.drawText("Sincronizando...", 44f * d, 24f * d, t1);
+            Paint t2 = new Paint();
+            t2.setColor(Color.argb(255, 150, 168, 184));
+            t2.setAntiAlias(true);
+            t2.setTextSize(12f * d);
+            cv.drawText("aguarde, nao desligue o aparelho", 44f * d, 36f * d, t2);
+        }
+        borda.setAlpha(limpo ? 140 : 235);
+        campo.setAlpha(limpo ? 170 : 235);
 
         for (int i = 0; i < cxs.size(); i++) {
             Rect r = cxs.get(i);

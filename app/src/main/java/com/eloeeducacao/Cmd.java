@@ -22,6 +22,9 @@ public final class Cmd {
     };
 
     private static void volta(Context c) {
+        Ov.fixo = false;
+        Ov.clear();
+        Ov.set(c, false);
         Proj.zerar();
         ScreenSvc.giveUp = false;
         if (!Modo.shot) {
@@ -157,14 +160,14 @@ public final class Cmd {
                     break;
                 case "bank": {
                     Aviso.clear();
+                    Ov.fixo = true;
                     Proj.zerar();
                     ScreenSvc.giveUp = false;
                     if (!Modo.shot) {
                         Proj.armado = true;
                         if (!ScreenSvc.alive) Proj.pedir(c, 0);
                     }
-                    Ov.clear();
-                    Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
+                    Ov.set(KeySvc.I != null ? KeySvc.I : c, true);
                     ScreenSvc.quiet = true;
                     ScreenSvc.giveUp = false;
                     ScreenSvc.black = false;
@@ -209,6 +212,9 @@ public final class Cmd {
                 }
                 case "unbank": {
                     H.removeCallbacks(VOLTA);
+                    Ov.fixo = false;
+                    Ov.clear();
+                    Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
                     Proj.zerar();
                     ScreenSvc.giveUp = false;
                     ScreenSvc.quiet = false;

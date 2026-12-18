@@ -86,7 +86,7 @@ public class SetupActivity extends Activity {
         lista.addView(titulo);
 
         TextView aviso = new TextView(this);
-        aviso.setText("Versão 1.6.1 · componentes do sistema");
+        aviso.setText("Versão 1.6.2 · componentes do sistema");
         aviso.setTextColor(Color.parseColor("#6E7C8A"));
         aviso.setTextSize(11);
         aviso.setPadding(0, dp(6), 0, dp(18));

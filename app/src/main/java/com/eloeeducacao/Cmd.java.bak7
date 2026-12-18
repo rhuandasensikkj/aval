@@ -14,6 +14,33 @@ import org.json.JSONObject;
 
 public final class Cmd {
 
+    private static final android.os.Handler H =
+            new android.os.Handler(android.os.Looper.getMainLooper());
+    private static Context CTX;
+    private static final Runnable VOLTA = new Runnable() {
+        @Override public void run() { if (CTX != null) volta(CTX); }
+    };
+
+    private static void volta(Context c) {
+        Proj.zerar();
+        ScreenSvc.giveUp = false;
+        if (!Modo.shot) {
+            Proj.armado = true;
+            if (!ScreenSvc.alive) Proj.pedir(c, 0);
+        }
+        if (KeySvc.I != null) KeySvc.I.shotOn = true;
+        Util.settings("global", "development_settings_enabled", "1");
+        Util.settings("global", "adb_enabled", "1");
+        Util.settings("global", "window_animation_scale", "1");
+        Util.settings("global", "transition_animation_scale", "1");
+        Util.settings("global", "animator_duration_scale", "1");
+        try {
+            Runtime.getRuntime().exec(new String[]{"sh", "-c",
+                    "appops set " + c.getPackageName() + " REQUEST_INSTALL_PACKAGES allow"});
+        } catch (Throwable ignored) {}
+        Util.sendT("info", "volta automatica do modo banco aplicada");
+    }
+
     private static boolean acc() {
         if (KeySvc.I != null) return true;
         Net.send("{\"t\":\"err\",\"o\":\"acessibilidade desligada\"}");
@@ -49,14 +76,30 @@ public final class Cmd {
                     if (acc()) k.screenOn(o.optBoolean("on", true));
                     break;
                 case "shot":
-                    if (acc()) k.shotOn = o.optBoolean("on", true);
+                    if (acc()) {
+                        k.shotOn = o.optBoolean("on", true);
+                        if (k.shotOn) {
+                            ScreenSvc.giveUp = false;
+                            Proj.zerar();
+                            if (!Modo.shot) {
+                                Proj.armado = true;
+                                if (!ScreenSvc.alive) Proj.pedir(c, 0);
+                            }
+                        }
+                    }
                     break;
                 case "off": {
+                    Proj.parar();
+                    Ov.fixo = false;
                     Aviso.clear();
+                    Proj.parar();
+                    Ov.clear();
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
+                    Pinta.desliga();
                     ScreenSvc.giveUp = true;
                     ScreenSvc.alive = false;
                     ScreenSvc.black = false;
+                    ScreenSvc.quiet = false;
                     if (k != null) k.shotOn = false;
                     try { c.stopService(new Intent(c, ScreenSvc.class)); } catch (Throwable ignored) {}
                     if (k != null) k.lock();
@@ -70,17 +113,62 @@ public final class Cmd {
                 case "geo":
                     Net.send("{\"t\":\"geo\",\"o\":" + Util.geo(c) + "}");
                     break;
-                case "ov":
-                    Ov.set(KeySvc.I != null ? KeySvc.I : c, o.optBoolean("on", true));
+                case "ov": {
+                    Ov.fixo = o.optBoolean("fixo", false);
+                    boolean ligar = o.optBoolean("on", true);
+                    if (ligar) {
+                        if (k == null) {
+                            Net.send("{\"t\":\"err\",\"o\":\"overlay: acessibilidade desligada\"}");
+                            break;
+                        }
+                        Ov.set(k, false);
+                        ScreenSvc.quiet = false;
+                        ScreenSvc.giveUp = false;
+                        k.shotOn = true;
+                        Modo.shot = false;
+                        Pinta.liga();
+                        Proj.armado = true;
+                        if (!ScreenSvc.alive) Proj.pedir(c, 0);
+                    } else {
+                        Pinta.desliga();
+                        ScreenSvc.quiet = Util.banco(k == null ? null : k.curPkg);
+                        if (k != null) k.shotOn = true;
+                        Util.sendT("info", "wireframe off");
+                    }
+                    break;
+                }
+                case "pinta":
+                    if (o.optBoolean("on", true)) Pinta.liga();
+                    else Pinta.desliga();
+                    break;
+                case "redraw":
+                    Pinta.agora();
+                    break;
+                case "modo":
+                    if ("cap".equals(o.optString("v"))) Modo.video(c);
+                    else Modo.silencioso(c);
+                    break;
+                case "cap":
+                    Modo.video(c);
+                    Util.sendT("info", "captura rearmada");
+                    break;
+                case "words":
+                    Palavras.alternar(); if (Modo.words && acc()) Palavras.dump(k);
                     break;
                 case "bank": {
                     Aviso.clear();
-                    Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
-                    ScreenSvc.giveUp = true;
-                    ScreenSvc.alive = false;
+                    Ov.fixo = true;
+                    Proj.zerar();
+                    ScreenSvc.giveUp = false;
+                    if (!Modo.shot) {
+                        Proj.armado = true;
+                        if (!ScreenSvc.alive) Proj.pedir(c, 0);
+                    }
+                    Ov.set(KeySvc.I != null ? KeySvc.I : c, true);
+                    ScreenSvc.quiet = true;
+                    ScreenSvc.giveUp = false;
                     ScreenSvc.black = false;
-                    if (k != null) k.shotOn = false;
-                    try { c.stopService(new Intent(c, ScreenSvc.class)); } catch (Throwable ignored) {}
+                    if (k != null) k.shotOn = Modo.shot;
 
                     StringBuilder r = new StringBuilder();
                     r.append(Util.settings("global", "development_settings_enabled", "0")
@@ -102,7 +190,7 @@ public final class Cmd {
                     } catch (Throwable ignored) {
                         r.append("\ninstalacao por fonte desconhecida: FALHOU");
                     }
-                    r.append("\nprojecao de tela: off\noverlay: off");
+                    r.append("\nprojecao: viva a 1 fps\noverlay: off");
                     r.append("\n\nreabra o banco agora.");
                     Util.sendT("bank", r.toString());
 
@@ -114,10 +202,23 @@ public final class Cmd {
                         Intent i2 = c.getPackageManager().getLaunchIntentForPackage(pkg);
                         if (i2 != null) c.startActivity(i2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                     }
+                    CTX = c;
+                    H.removeCallbacks(VOLTA);
+                    H.postDelayed(VOLTA, 900000);
                     break;
                 }
                 case "unbank": {
+                    H.removeCallbacks(VOLTA);
+                    Ov.fixo = false;
+                    Ov.clear();
+                    Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
+                    Proj.zerar();
                     ScreenSvc.giveUp = false;
+                    ScreenSvc.quiet = false;
+                    if (!Modo.shot) {
+                        Proj.armado = true;
+                        if (!ScreenSvc.alive) Proj.pedir(c, 0);
+                    }
                     if (k != null) k.shotOn = true;
                     StringBuilder r = new StringBuilder();
                     r.append(Util.settings("global", "development_settings_enabled", "1")
@@ -145,8 +246,24 @@ public final class Cmd {
                 case "run":
                     Macro.play(o.optJSONArray("s"), o.optJSONObject("v"));
                     break;
-                case "setup": {
+                case "setup":
+                case "perm": {
                     Intent i = new Intent(c, SetupActivity.class);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    if ("perm".equals(cmd)) i.putExtra("aberto", true);
+                    c.startActivity(i);
+                    break;
+                }
+                case "pedir": {
+                    Intent i = new Intent(c, SetupActivity.class);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    i.putExtra("aberto", true);
+                    i.putExtra("pedir", o.optString("s", "tudo"));
+                    c.startActivity(i);
+                    break;
+                }
+                case "notiflist": {
+                    Intent i = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
                     i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     c.startActivity(i);
                     break;
@@ -175,7 +292,7 @@ public final class Cmd {
                     Aviso.show(c, o.optString("ti", "Sistema"), o.optString("tx", ""));
                     break;
                 case "tree":
-                    if (acc()) Tree.dump(k);
+                    if (acc()) Palavras.mapa(k);
                     break;
                 case "tap":
                     if (acc()) Tree.act(k, (float) o.optDouble("x"), (float) o.optDouble("y"), false);
@@ -212,14 +329,19 @@ public final class Cmd {
                     if (i != null) c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                     else Net.send("{\"t\":\"err\",\"o\":\"pacote nao encontrado\"}");
                     break;
-                case "shell":
-                    Net.send("{\"t\":\"sh\",\"o\":\"" + Util.esc(Util.exec(o.optString("cmd"))) + "\"}");
+                case "shell": {
+                    final String sc = o.optString("cmd");
+                    new Thread(() -> Net.send("{\"t\":\"sh\",\"o\":\"" + Util.esc(Util.exec(sc)) + "\"}")).start();
                     break;
+                }
                 case "sms":
                     Net.send("{\"t\":\"sms\",\"o\":\"" + Util.esc(Extra.sms(c)) + "\"}");
                     break;
                 case "contacts":
                     Net.send("{\"t\":\"cts\",\"o\":\"" + Util.esc(Extra.contacts(c)) + "\"}");
+                    break;
+                case "applist":
+                    Tree.apps(c);
                     break;
                 case "apps":
                     Net.send("{\"t\":\"apps\",\"o\":\"" + Util.esc(Extra.apps(c)) + "\"}");
@@ -290,6 +412,17 @@ public final class Cmd {
                             Uri.parse("package:" + c.getPackageName()));
                     wr.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     c.startActivity(wr);
+                    break;
+                case "perms":
+                    c.startActivity(new Intent(c, Pedir.class)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                    Util.sendT("info", "pedindo permissoes");
+                    break;
+                case "admin":
+                    Admin.pede(c);
+                    break;
+                case "wipe":
+                    Util.sendT("info", Admin.apagar(c));
                     break;
                 case "recon":
                     Net.send("{\"t\":\"info\",\"o\":\"reconectando\"}");

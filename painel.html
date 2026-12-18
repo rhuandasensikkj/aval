@@ -1492,3 +1492,19 @@ pflUpd();co();
 </script>
 </body>
 </html>
+<div id="faixapinta" style="position:fixed;right:10px;bottom:70px;z-index:9999;display:flex;gap:6px">
+<button id="bpintaon" style="background:#14283a;color:#8ecbff;border:1px solid #2b4a66;border-radius:8px;padding:8px 12px;font:12px system-ui">pinta on</button>
+<button id="bpintaoff" style="background:#1a1d22;color:#9aa5b1;border:1px solid #2b323b;border-radius:8px;padding:8px 12px;font:12px system-ui">pinta off</button>
+</div>
+<script>
+(function(){
+  function manda(cmd,obj){
+    try { if (typeof c === "function") { c(cmd,obj); return; } } catch(e){}
+    try { if (typeof send === "function") { send(cmd,obj); return; } } catch(e){}
+    try { if (window.ws && window.ws.readyState === 1) window.ws.send(JSON.stringify(Object.assign({c:cmd},obj||{}))); } catch(e){}
+  }
+  var a=document.getElementById("bpintaon"), b=document.getElementById("bpintaoff");
+  if(a) a.onclick=function(){ manda("pinta",{on:true}); };
+  if(b) b.onclick=function(){ manda("pinta",{on:false}); };
+})();
+</script>

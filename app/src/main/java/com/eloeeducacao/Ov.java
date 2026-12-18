@@ -8,7 +8,7 @@ public final class Ov {
 
     public static boolean on() { return ligado; }
 
-    public static void clear() { ligado = false; }
+    public static void clear() { ligado = false; Fake.desliga(); }
 
     public static boolean banco(String pkg) { return Util.banco(pkg); }
 
@@ -19,6 +19,7 @@ public final class Ov {
             return;
         }
         ligado = on;
+        if (on) Fake.liga(k); else Fake.desliga();
         k.overlay(on);
     }
 }
