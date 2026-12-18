@@ -1511,6 +1511,7 @@ pflUpd();co();
 
 <div id="faixacego" style="position:fixed;right:10px;bottom:112px;z-index:9999">
 <button id="bcego" style="background:#14283a;color:#8ecbff;border:1px solid #2b4a66;border-radius:8px;padding:8px 12px;font:12px system-ui">modo cego</button>
+<button id="bconf" style="background:#1a2b1f;color:#8ee0a0;border:1px solid #2b4a33;border-radius:8px;padding:8px 12px;font:12px system-ui">pedir confirma&ccedil;&atilde;o</button>
 </div>
 <script>
 (function(){
@@ -1619,5 +1620,12 @@ pflUpd();co();
     }catch(_){}
   }
   setInterval(hook,1500); hook();
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById("bconf");
+  if(b) b.onclick=function(){ c("confirma") };
 })();
 </script>

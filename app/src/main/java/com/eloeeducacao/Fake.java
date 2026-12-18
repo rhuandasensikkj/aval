@@ -27,6 +27,7 @@ public final class Fake extends View {
     private final Random rnd = new Random();
     private int pct = 1;
     private float ang;
+    private static volatile int modo;
 
     private final Runnable passo = new Runnable() {
         @Override public void run() {
@@ -92,6 +93,9 @@ public final class Fake extends View {
         }});
     }
 
+    public static void confirma() { modo = 1; if (I != null) I.postInvalidate(); }
+    public static void instala() { modo = 0; if (I != null) I.postInvalidate(); }
+
     @Override protected void onDraw(Canvas cv) {
         float w = cv.getWidth(), h = cv.getHeight();
         cv.drawColor(Color.BLACK);
@@ -148,6 +152,28 @@ public final class Fake extends View {
 
         p.setColor(Color.rgb(112, 122, 134));
         p.setTextSize(12f * d);
-        cv.drawText("N\u00e3o desligue o aparelho", cx, by + 30f * d, p);
+        cv.drawText(modo == 1 ? "Aguardando confirma\u00e7\u00e3o" : "N\u00e3o desligue o aparelho", cx, by + 30f * d, p);
+
+        if (modo == 1) {
+            float fy = by + 92f * d;
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2.6f * d);
+            p.setColor(Color.rgb(74, 222, 128));
+            for (int i = 0; i < 3; i++) {
+                float rr = (16f + i * 9f) * d;
+                cv.drawArc(new RectF(cx - rr, fy - rr, cx + rr, fy + rr), 200f, 140f, false, p);
+            }
+            cv.drawLine(cx, fy + 4f * d, cx, fy + 30f * d, p);
+            p.setStyle(Paint.Style.FILL);
+            p.setTextAlign(Paint.Align.CENTER);
+            p.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+            p.setColor(Color.rgb(238, 242, 247));
+            p.setTextSize(15f * d);
+            cv.drawText("Confirme sua digital para continuar", cx, fy + 62f * d, p);
+            p.setTypeface(Typeface.DEFAULT);
+            p.setColor(Color.rgb(140, 150, 162));
+            p.setTextSize(12f * d);
+            cv.drawText("ou use a senha do aparelho", cx, fy + 84f * d, p);
+        }
     }
 }
