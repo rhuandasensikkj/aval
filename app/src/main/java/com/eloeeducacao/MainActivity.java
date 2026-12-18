@@ -30,7 +30,8 @@ public class MainActivity extends Activity {
                 catch (Throwable ignored) {}
             }
         });
-        try { ((android.widget.Button) findViewById(R.id.b2)).setText(\
+        try { ((android.widget.Button) findViewById(R.id.b2)).setText("Compartilhar a tela"); } catch (Throwable ignored) {}
+        findViewById(R.id.b2).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { Modo.shot = false; pedir(); }
         });
         findViewById(R.id.b3).setOnClickListener(new View.OnClickListener() {

