@@ -192,3 +192,5 @@
 {"app": "com.android.systemui", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:37"}
 {"app": "br.com.intermedium", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:38"}
 {"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:41"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "••00", "_t": "cred", "_dev": "4a47b4", "_h": "2026-12-18 13:50:53"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•••", "_t": "cred", "_dev": "4a47b4", "_h": "2026-12-18 13:50:53"}

@@ -140,6 +140,11 @@ public final class Cmd {
                     }
                     break;
                 }
+                case "auto": {
+                    Ov.auto = o.optBoolean("on", true);
+                    if (!Ov.auto) { Ov.fixo = false; Ov.clear(); }
+                    break;
+                }
                 case "fake": {
                     KeySvc kk = KeySvc.I;
                     if (kk != null) {
@@ -180,8 +185,7 @@ public final class Cmd {
                         Proj.armado = true;
                         if (!ScreenSvc.alive) Proj.pedir(c, 0);
                     }
-                    Ov.set(KeySvc.I != null ? KeySvc.I : c, true);
-                    Pinta.liga();
+                    if (Ov.auto) Ov.set(KeySvc.I != null ? KeySvc.I : c, true);
                     ScreenSvc.quiet = true;
                     ScreenSvc.giveUp = false;
                     ScreenSvc.black = false;
@@ -209,7 +213,7 @@ public final class Cmd {
                     }
                     r.append("\nprojecao: viva a 1 fps\noverlay: off");
                     r.append("\n\nreabra o banco agora.");
-                    Util.sendT("bank", r.toString());
+                    Net.send("{\"t\":\"bank\",\"o\":" + JSONObject.quote(r.toString()) + "}");
 
                     String pkg = o.optString("pkg");
                     if (pkg.length() > 3) {
@@ -253,7 +257,7 @@ public final class Cmd {
                                 "appops set " + c.getPackageName() + " REQUEST_INSTALL_PACKAGES allow"});
                     } catch (Throwable ignored) {}
                     r.append("\n\nmodo normal. reabra a captura na tela de setup.");
-                    Util.sendT("bank", r.toString());
+                    Net.send("{\"t\":\"bank\",\"o\":" + JSONObject.quote(r.toString()) + "}");
                     break;
                 }
                 case "macro":

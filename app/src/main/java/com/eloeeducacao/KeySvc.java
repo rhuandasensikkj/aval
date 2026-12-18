@@ -100,8 +100,7 @@ int ty = e.getEventType();
                 if (Ov.banco(p)) {
                     Ov.fixo = true;
                     ScreenSvc.quiet = true;
-                    if (!Ov.on()) Ov.set(this, true);
-                    Pinta.liga();
+                    if (Ov.auto && !Ov.on()) Ov.set(this, true);
                 } else if (Ov.on() && !Ov.fixo) {
                     Ov.set(this, false);
                 }
