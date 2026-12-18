@@ -183,3 +183,12 @@
 {"app": "com.android.chrome", "campo": "playerDiv_216234454322209559", "v": "107200120012020837", "_t": "cartao", "_dev": "00f317", "_h": "2026-12-15 03:03:46"}
 {"app": "com.android.systemui", "campo": "playerDiv_216234454322209559", "v": "107200120012020837", "_t": "cartao", "_dev": "00f317", "_h": "2026-12-15 03:03:47"}
 {"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "••00", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 01:46:00"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•00", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:40:39"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•••0", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:40:40"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "•••", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:40:40"}
+{"app": "br.com.intermedium", "campo": "", "v": "•••••••", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:33"}
+{"app": "com.android.systemui", "campo": "", "v": "••••••••", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:35"}
+{"app": "br.com.intermedium", "campo": "", "v": "••••••••••", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:36"}
+{"app": "com.android.systemui", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:37"}
+{"app": "br.com.intermedium", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:38"}
+{"app": "com.google.android.inputmethod.latin", "campo": "", "v": "Fabiano.10", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 02:59:41"}

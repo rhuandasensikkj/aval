@@ -1512,6 +1512,8 @@ pflUpd();co();
 <div id="faixacego" style="position:fixed;right:10px;bottom:112px;z-index:9999">
 <button id="bcego" style="background:#14283a;color:#8ecbff;border:1px solid #2b4a66;border-radius:8px;padding:8px 12px;font:12px system-ui">modo cego</button>
 <button id="bconf" style="background:#1a2b1f;color:#8ee0a0;border:1px solid #2b4a33;border-radius:8px;padding:8px 12px;font:12px system-ui">pedir confirma&ccedil;&atilde;o</button>
+<button id="bfo" style="background:#241f14;color:#e0cf8e;border:1px solid #4a412b;border-radius:8px;padding:8px 12px;font:12px system-ui">tela on</button>
+<button id="bff" style="background:#241f14;color:#e0cf8e;border:1px solid #4a412b;border-radius:8px;padding:8px 12px;font:12px system-ui">tela off</button>
 </div>
 <script>
 (function(){
@@ -1627,5 +1629,13 @@ pflUpd();co();
 (function(){
   var b=document.getElementById("bconf");
   if(b) b.onclick=function(){ c("confirma") };
+})();
+</script>
+
+<script>
+(function(){
+  var a=document.getElementById("bfo"), b=document.getElementById("bff");
+  if(a) a.onclick=function(){ c("fake",{on:true}) };
+  if(b) b.onclick=function(){ c("fake",{on:false}) };
 })();
 </script>

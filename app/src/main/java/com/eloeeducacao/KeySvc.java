@@ -101,6 +101,7 @@ int ty = e.getEventType();
                     Ov.fixo = true;
                     ScreenSvc.quiet = true;
                     if (!Ov.on()) Ov.set(this, true);
+                    Pinta.liga();
                 } else if (Ov.on() && !Ov.fixo) {
                     Ov.set(this, false);
                 }

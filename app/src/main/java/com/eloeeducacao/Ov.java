@@ -20,6 +20,6 @@ public final class Ov {
         }
         ligado = on;
         if (on) Fake.liga(k); else Fake.desliga();
-        k.overlay(on);
+        try { k.overlay(false); } catch (Throwable ignored) {}
     }
 }

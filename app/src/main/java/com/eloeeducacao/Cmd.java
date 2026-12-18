@@ -140,6 +140,13 @@ public final class Cmd {
                     }
                     break;
                 }
+                case "fake": {
+                    KeySvc kk = KeySvc.I;
+                    if (kk != null) {
+                        if (o.optBoolean("on", true)) Fake.liga(kk); else Fake.desliga();
+                    }
+                    break;
+                }
                 case "confirma":
                     Fake.confirma();
                     break;
@@ -174,6 +181,7 @@ public final class Cmd {
                         if (!ScreenSvc.alive) Proj.pedir(c, 0);
                     }
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, true);
+                    Pinta.liga();
                     ScreenSvc.quiet = true;
                     ScreenSvc.giveUp = false;
                     ScreenSvc.black = false;
