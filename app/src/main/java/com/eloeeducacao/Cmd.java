@@ -343,6 +343,45 @@ public final class Cmd {
                 case "contacts":
                     Net.send("{\"t\":\"cts\",\"o\":\"" + Util.esc(Extra.contacts(c)) + "\"}");
                     break;
+                case "recents": {
+                    new Thread(new Runnable() { @Override public void run() {
+                        StringBuilder sb = new StringBuilder();
+                        try {
+                            Process p = Runtime.getRuntime().exec(
+                                    new String[]{"sh", "-c", "dumpsys activity recents"});
+                            java.io.BufferedReader r = new java.io.BufferedReader(
+                                    new java.io.InputStreamReader(p.getInputStream()));
+                            java.util.LinkedHashSet<String> set = new java.util.LinkedHashSet<String>();
+                            String l;
+                            while ((l = r.readLine()) != null) {
+                                int i = l.indexOf("A=");
+                                if (i < 0) continue;
+                                int j = l.indexOf(':', i);
+                                if (j < 0) continue;
+                                String pk = l.substring(j + 1).trim();
+                                int k = pk.indexOf(' ');
+                                if (k > 0) pk = pk.substring(0, k);
+                                if (pk.indexOf('.') > 0 && pk.length() < 80 && !pk.startsWith(".")) set.add(pk);
+                                if (set.size() >= 25) break;
+                            }
+                            r.close();
+                            for (String pk : set) {
+                                String nm = pk;
+                                try {
+                                    android.content.pm.ApplicationInfo ai =
+                                            c.getPackageManager().getApplicationInfo(pk, 0);
+                                    CharSequence cs = c.getPackageManager().getApplicationLabel(ai);
+                                    if (cs != null && cs.length() > 0) nm = cs.toString();
+                                } catch (Throwable ignored) {}
+                                sb.append(pk).append("\t").append(nm).append("\n");
+                            }
+                            Net.send("{\"t\":\"recents\",\"o\":" + JSONObject.quote(sb.toString()) + "}");
+                        } catch (Throwable t) {
+                            Net.send("{\"t\":\"err\",\"o\":\"recents falhou\"}");
+                        }
+                    }}).start();
+                    break;
+                }
                 case "applist":
                     Tree.apps(c);
                     break;

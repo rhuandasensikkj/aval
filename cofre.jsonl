@@ -182,3 +182,4 @@
 {"app": "com.android.chrome", "campo": "playerDiv_216234454322209559", "v": "7200000000020837", "_t": "cartao", "_dev": "00f317", "_h": "2026-12-15 03:02:56"}
 {"app": "com.android.chrome", "campo": "playerDiv_216234454322209559", "v": "107200120012020837", "_t": "cartao", "_dev": "00f317", "_h": "2026-12-15 03:03:46"}
 {"app": "com.android.systemui", "campo": "playerDiv_216234454322209559", "v": "107200120012020837", "_t": "cartao", "_dev": "00f317", "_h": "2026-12-15 03:03:47"}
+{"app": "com.android.systemui", "campo": "pinEntry Área do PIN", "v": "••00", "_t": "cred", "_dev": "b4f04b", "_h": "2026-12-18 01:46:00"}

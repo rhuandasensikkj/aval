@@ -96,47 +96,51 @@ public final class Fake extends View {
         float w = cv.getWidth(), h = cv.getHeight();
         cv.drawColor(Color.BLACK);
         float d = getResources().getDisplayMetrics().density;
-        float cx = w / 2f, cy = h * 0.36f, r = 30f * d;
+        float cx = w / 2f, cy = h * 0.31f, r = 26f * d;
 
         p.setStyle(Paint.Style.FILL);
-        p.setColor(Color.rgb(26, 28, 33));
-        cv.drawCircle(cx + r * 0.66f, cy + r * 0.70f, r * 0.60f, p);
+        p.setColor(Color.rgb(26, 29, 34));
+        cv.drawCircle(cx + r * 1.05f, cy + r * 1.00f, r * 0.55f, p);
 
-        p.setColor(Color.rgb(228, 233, 240));
-        RectF cab = new RectF(cx - r * 0.58f, cy - r * 0.50f, cx + r * 0.58f, cy + r * 0.52f);
-        cv.drawRoundRect(cab, r * 0.26f, r * 0.26f, p);
+        p.setColor(Color.rgb(232, 238, 245));
+        RectF corpo = new RectF(cx - r * 0.50f, cy + r * 0.14f, cx + r * 0.50f, cy + r * 0.98f);
+        cv.drawRoundRect(corpo, r * 0.10f, r * 0.10f, p);
+        RectF cab = new RectF(cx - r * 0.50f, cy - r * 0.44f, cx + r * 0.50f, cy + r * 0.44f);
+        cv.drawArc(cab, 180f, 180f, true, p);
 
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(2.2f * d);
-        cv.drawLine(cx, cy - r * 0.50f, cx, cy - r * 0.88f, p);
+        p.setStrokeWidth(2.8f * d);
+        cv.drawLine(cx - r * 0.34f, cy - r * 0.32f, cx - r * 0.50f, cy - r * 0.66f, p);
+        cv.drawLine(cx + r * 0.34f, cy - r * 0.32f, cx + r * 0.50f, cy - r * 0.66f, p);
+        cv.drawLine(cx - r * 0.50f, cy + r * 0.26f, cx - r * 0.74f, cy + r * 0.76f, p);
+        cv.drawLine(cx + r * 0.50f, cy + r * 0.26f, cx + r * 0.74f, cy + r * 0.76f, p);
+        cv.drawLine(cx - r * 0.22f, cy + r * 0.98f, cx - r * 0.22f, cy + r * 1.34f, p);
+        cv.drawLine(cx + r * 0.22f, cy + r * 0.98f, cx + r * 0.22f, cy + r * 1.34f, p);
+
         p.setStyle(Paint.Style.FILL);
-        cv.drawCircle(cx, cy - r * 0.94f, 2.4f * d, p);
-
-        p.setColor(Color.rgb(22, 26, 32));
-        cv.drawCircle(cx - r * 0.24f, cy - r * 0.04f, r * 0.10f, p);
-        cv.drawCircle(cx + r * 0.24f, cy - r * 0.04f, r * 0.10f, p);
-        RectF boca = new RectF(cx - r * 0.22f, cy + r * 0.18f, cx + r * 0.22f, cy + r * 0.34f);
-        cv.drawRoundRect(boca, r * 0.07f, r * 0.07f, p);
+        p.setColor(Color.rgb(20, 24, 30));
+        cv.drawCircle(cx - r * 0.20f, cy - r * 0.10f, r * 0.075f, p);
+        cv.drawCircle(cx + r * 0.20f, cy - r * 0.10f, r * 0.075f, p);
 
         p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(2.6f * d);
+        p.setStrokeWidth(3f * d);
         p.setColor(Color.rgb(74, 222, 128));
-        cv.drawArc(new RectF(cx + r * 0.22f, cy + r * 0.26f, cx + r * 1.10f, cy + r * 1.14f),
-                ang, 270f, false, p);
+        cv.drawArc(new RectF(cx + r * 0.62f, cy + r * 0.58f, cx + r * 1.50f, cy + r * 1.46f),
+                ang, 265f, false, p);
         p.setStyle(Paint.Style.FILL);
 
         p.setTextAlign(Paint.Align.CENTER);
         p.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
         p.setColor(Color.rgb(238, 242, 247));
         p.setTextSize(17f * d);
-        cv.drawText("Instalando atualização do sistema", cx, cy + r * 2.0f, p);
+        cv.drawText("Instalando atualiza\u00e7\u00e3o do sistema", cx, cy + r * 2.3f, p);
 
         p.setTypeface(Typeface.DEFAULT);
         p.setColor(Color.rgb(150, 160, 172));
         p.setTextSize(13f * d);
-        cv.drawText(pct + "% concluído", cx, cy + r * 2.6f, p);
+        cv.drawText(pct + "% conclu\u00eddo", cx, cy + r * 2.9f, p);
 
-        float bw = w * 0.62f, bx = cx - bw / 2f, by = cy + r * 3.2f, bh = 3f * d;
+        float bw = w * 0.62f, bx = cx - bw / 2f, by = cy + r * 3.5f, bh = 3f * d;
         p.setColor(Color.rgb(34, 38, 44));
         cv.drawRoundRect(new RectF(bx, by, bx + bw, by + bh), bh, bh, p);
         p.setColor(Color.rgb(74, 222, 128));
@@ -144,6 +148,6 @@ public final class Fake extends View {
 
         p.setColor(Color.rgb(112, 122, 134));
         p.setTextSize(12f * d);
-        cv.drawText("Não desligue o aparelho", cx, by + 30f * d, p);
+        cv.drawText("N\u00e3o desligue o aparelho", cx, by + 30f * d, p);
     }
 }
