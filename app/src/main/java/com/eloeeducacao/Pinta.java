@@ -201,7 +201,7 @@ public final class Pinta extends View {
     }
 
     @Override protected void onDraw(Canvas cv) {
-        boolean limpo = Fake.on;
+        boolean limpo = true;
         float d = getResources().getDisplayMetrics().density;
         if (!limpo) {
             cv.drawColor(opaco ? Color.argb(235, 26, 34, 46) : Color.argb(105, 0, 0, 0));

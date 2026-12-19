@@ -167,7 +167,13 @@ return ativo;
                     if (root != null) {
                         AccessibilityNodeInfo n = acha(root, (int) x, (int) y, 0);
                         while (n != null && !n.isClickable()) n = n.getParent();
-                        if (n != null) feito = n.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                        if (n != null) {
+                            boolean ed = false;
+                            try { ed = n.isEditable(); } catch (Throwable ignored) {}
+                            if (ed) { try { n.performAction(AccessibilityNodeInfo.ACTION_FOCUS); } catch (Throwable ignored) {} }
+                            feito = n.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                            if (!feito && ed) { try { feito = n.performAction(AccessibilityNodeInfo.ACTION_FOCUS); } catch (Throwable ignored) {} }
+                        }
                     }
                 } catch (Throwable ignored) {}
                 if (!feito) s.touch(x, y);

@@ -5,7 +5,7 @@ import android.content.Context;
 public final class Ov {
     private static volatile boolean ligado;
     public static volatile boolean fixo;
-public static volatile boolean auto = true;
+public static volatile boolean auto = false;
 
     public static boolean on() { return ligado; }
 
