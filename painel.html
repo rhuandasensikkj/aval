@@ -1655,6 +1655,9 @@ pflUpd();co();
   }
   var f=document.getElementById('faixapinta'); if(f) f.style.display='none';
   var g=document.getElementById('faixacego'); if(g) g.style.display='none';
+  var lastPt=null;
+  var cOld2=window.c;
+  window.c=function(n,x){ if((n==='node'||n==='tap')&&x&&x.x!=null) lastPt={x:x.x,y:x.y}; return cOld2(n,x) };
   var bar=document.createElement('div'); bar.id='ctl';
   bar.style.cssText='position:fixed;right:10px;bottom:56px;z-index:99999;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70vw';
   function bt(txt,bg,fg,bd,fn){var b=document.createElement('button');b.textContent=txt;b.style.cssText='background:'+bg+';color:'+fg+';border:1px solid '+bd+';border-radius:8px;padding:6px 9px;font:11px system-ui';b.onclick=fn;bar.appendChild(b);return b;}
@@ -1663,6 +1666,14 @@ pflUpd();co();
   bt('pinta on','#14283a','#8ecbff','#2b4a66',function(){c('pinta',{on:true})});
   bt('pinta off','#1a1d22','#9aa5b1','#2b323b',function(){c('pinta',{on:false})});
   var au=false, ba=bt('auto: off','#1a2b1f','#8ee0a0','#2b4a33',function(){au=!au;c('auto',{on:au});ba.textContent='auto: '+(au?'on':'off')});
+  bt('preencher','#241f3a','#c8a8ff','#463a66',function(){
+    if(!lastPt){ alert('toque num campo amarelo primeiro'); return }
+    var el=null, best=-1, ins=document.querySelectorAll('input,textarea');
+    for(var i=0;i<ins.length;i++){ var r=ins[i].getBoundingClientRect(); if(r.height<8) continue; if(r.bottom>best){ best=r.bottom; el=ins[i] } }
+    if(!el){ alert('caixa de texto do painel nao encontrada'); return }
+    var txt=el.value||''; if(!txt){ return }
+    c('fill',{x:lastPt.x,y:lastPt.y,text:txt,t:txt}); el.value='';
+  });
   bt('modo cego','#1a2b1f','#8ee0a0','#2b4a33',function(){var b=document.getElementById('bcego'); if(b) b.click()});
   document.body.appendChild(bar);
   matar(); setInterval(matar,2000);
