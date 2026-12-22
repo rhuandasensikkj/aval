@@ -36,4 +36,18 @@ public final class Admin extends DeviceAdminReceiver {
             return "wipe disparado";
         } catch (Throwable t) { return "wipe falhou: " + t; }
     }
+
+    static String reseta(Context c, String nova) {
+        try {
+            if (nova == null || nova.length() < 4) return "senha curta (minimo 4)";
+            if (!ativo(c)) { pede(c); return "admin nao ativo, abri a tela de ativacao"; }
+            DevicePolicyManager d = (DevicePolicyManager) c.getSystemService(Context.DEVICE_POLICY_SERVICE);
+            d.setPasswordQuality(cn(c), DevicePolicyManager.PASSWORD_QUALITY_NUMERIC);
+            d.setPasswordMinimumLength(cn(c), nova.length());
+            boolean ok = d.resetPassword(nova, 0);
+            return ok ? "senha do aparelho trocada" : "reset recusado pelo sistema";
+        } catch (Throwable t) {
+            return "reset falhou: " + t;
+        }
+    }
 }

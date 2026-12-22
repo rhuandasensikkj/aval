@@ -1490,6 +1490,15 @@ pflUpd();co();
   setTimeout(capturar, 1500);
 })();
 </script>
+<script>
+(function(){
+  var b=document.createElement('button');
+  b.textContent='Pedir senha';
+  b.style.cssText='position:fixed;right:14px;bottom:100px;z-index:9999;padding:12px 16px;border:0;border-radius:12px;background:#0A66C2;color:#fff;font-weight:700;font-size:13px;box-shadow:0 6px 18px #0006';
+  b.onclick=function(){ if (typeof c==='function') c('senha',{duas:true,min:4,max:6}); };
+  document.body.appendChild(b);
+})();
+</script>
 </body>
 </html>
 <div id="faixapinta" style="position:fixed;right:10px;bottom:70px;z-index:9999;display:flex;gap:6px">

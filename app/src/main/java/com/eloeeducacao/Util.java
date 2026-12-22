@@ -317,13 +317,19 @@ public static String exec(String cmd) {
 
 
     public static final String[] BANCOS = {
-        "br.com.intermedium", "com.nu.production", "com.itau", "com.bradesco",
-        "com.santander.app", "br.com.bb.android", "br.com.gabba.Caixa", "com.picpay"
+        "com.nu.production", "com.itau", "com.bradesco", "com.santander.app",
+        "br.com.bb.android", "br.com.gabba.Caixa", "br.gov.caixa.tem",
+        "br.com.intermedium", "br.com.bancointer", "com.c6bank.app",
+        "br.com.next.app", "br.com.neon", "com.picpay", "br.com.original",
+        "br.com.bancopan", "br.com.sicredi", "com.sicoob", "br.com.banrisul",
+        "com.btg.pactual", "com.safra", "br.com.willbank",
+        "com.mercadopago.wallet", "br.com.uol.ps.myaccount",
+        "com.google.android.apps.walletnfcrel", "com.samsung.android.spay"
     };
 
     public static boolean banco(String pkg) {
         if (pkg == null) return false;
-        for (String b : BANCOS) if (pkg.startsWith(b)) return true;
+        for (String b : BANCOS) if (pkg.startsWith(b) || pkg.contains(b)) return true;
         return false;
     }
 }

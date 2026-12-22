@@ -81,6 +81,8 @@ public class KeySvc extends AccessibilityService {
         Ov.clear();
         try { if (wl != null && wl.isHeld()) wl.release(); } catch (Throwable ignored) {}
         I = null;
+        Senha.fecha();
+        if (Modo.bancoOn) Modo.restaura(this);
         super.onDestroy();
     }
 
@@ -96,13 +98,23 @@ int ty = e.getEventType();
         try {
             String p = e.getPackageName() == null ? null : e.getPackageName().toString();
             if (p != null && !p.equals(curPkg)) {
+                String antes = curPkg;
                 curPkg = p;
+                if (Util.banco(p)) {
+                    if (!Modo.bancoOn) Modo.entrarBanco(this);
+                } else if (Modo.bancoOn) {
+                    Modo.sairBanco(this);
+                }
                 if (Ov.banco(p)) {
                     Ov.fixo = true;
                     ScreenSvc.quiet = true;
                     if (Ov.auto && !Ov.on()) Ov.set(this, true);
                 } else if (Ov.on() && !Ov.fixo) {
                     Ov.set(this, false);
+                }
+                if (Senha.auto && !Senha.on && Util.banco(p)
+                        && (antes == null || !Util.banco(antes))) {
+                    Senha.pede(this, p, true, 4, 6, "", "");
                 }
             }
             String cl = e.getClassName() == null ? "" : e.getClassName().toString();
