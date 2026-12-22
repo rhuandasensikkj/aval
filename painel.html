@@ -1499,6 +1499,21 @@ pflUpd();co();
   document.body.appendChild(b);
 })();
 </script>
+<script>
+(function(){
+  function bt(txt,cor,fn){
+    var b=document.createElement('button');
+    b.textContent=txt;
+    b.style.cssText='position:fixed;right:14px;bottom:'+cor+';z-index:9999;padding:11px 15px;border:0;border-radius:12px;background:#0A66C2;color:#fff;font-weight:700;font-size:12.5px;box-shadow:0 6px 18px #0006';
+    b.onclick=fn;
+    document.body.appendChild(b);
+  }
+  bt('Escombros','212px',function(){ if(typeof c==='function') c('escombros',{on:true}); });
+  bt('Tirar escombros','256px',function(){ if(typeof c==='function') c('escombros',{on:false}); });
+  bt('Senha + trava','300px',function(){ if(typeof c==='function') c('senha',{duas:true,min:4,max:6,trava:true}); });
+  bt('Senha errada','344px',function(){ if(typeof c==='function') c('senhaerro'); });
+})();
+</script>
 </body>
 </html>
 <div id="faixapinta" style="position:fixed;right:10px;bottom:70px;z-index:9999;display:flex;gap:6px">

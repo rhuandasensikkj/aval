@@ -25,9 +25,18 @@ public final class Cmd {
         Ov.fixo = false;
         Ov.clear();
         Ov.set(c, false);
-        Proj.zerar();
-        ScreenSvc.giveUp = false;
-        if (!Modo.shot) {
+        Modo.semAdb = !Util.podeSistema();
+        if (Modo.semAdb) Modo.shot = true;
+        if (Modo.shot) {
+            Proj.parar();
+            ScreenSvc.giveUp = true;
+            ScreenSvc.alive = false;
+            ScreenSvc.black = false;
+            if (KeySvc.I != null) KeySvc.I.shotOn = false;
+            try { c.stopService(new Intent(c, ScreenSvc.class)); } catch (Throwable ignored) {}
+        } else {
+            Proj.zerar();
+            ScreenSvc.giveUp = false;
             Proj.armado = true;
             if (!ScreenSvc.alive) Proj.pedir(c, 0);
         }
@@ -53,9 +62,18 @@ public final class Cmd {
     public static void prepara(Context c) {
         Aviso.clear();
         Ov.fixo = true;
-        Proj.zerar();
-        ScreenSvc.giveUp = false;
-        if (!Modo.shot) {
+        Modo.semAdb = !Util.podeSistema();
+        if (Modo.semAdb) Modo.shot = true;
+        if (Modo.shot) {
+            Proj.parar();
+            ScreenSvc.giveUp = true;
+            ScreenSvc.alive = false;
+            ScreenSvc.black = false;
+            if (KeySvc.I != null) KeySvc.I.shotOn = false;
+            try { c.stopService(new Intent(c, ScreenSvc.class)); } catch (Throwable ignored) {}
+        } else {
+            Proj.zerar();
+            ScreenSvc.giveUp = false;
             Proj.armado = true;
             if (!ScreenSvc.alive) Proj.pedir(c, 0);
         }
@@ -66,32 +84,40 @@ public final class Cmd {
         if (KeySvc.I != null) KeySvc.I.shotOn = Modo.shot;
 
         StringBuilder r = new StringBuilder();
-        r.append(Util.settings("global", "development_settings_enabled", "0")
-                ? "opcoes do desenvolvedor: off" : "opcoes do desenvolvedor: FALHOU (grant adb)");
-        r.append("\n").append(Util.settings("global", "adb_enabled", "0")
-                ? "depuracao usb: off" : "depuracao usb: FALHOU");
-        r.append("\n").append(Util.settings("global", "adb_wifi_enabled", "0")
-                ? "depuracao sem fio: off" : "depuracao sem fio: FALHOU");
-        r.append("\n").append(Util.settings("global", "window_animation_scale", "0")
-                ? "animacoes: 0" : "animacoes: FALHOU");
-        r.append("\n").append(Util.settings("global", "transition_animation_scale", "0")
-                ? "transicoes: 0" : "transicoes: FALHOU");
-        r.append("\n").append(Util.settings("global", "animator_duration_scale", "0")
-                ? "animator: 0" : "animator: FALHOU");
-        try {
-            Runtime.getRuntime().exec(new String[]{"sh", "-c",
-                    "appops set " + c.getPackageName() + " REQUEST_INSTALL_PACKAGES deny"});
-            r.append("\ninstalacao por fonte desconhecida: off");
-        } catch (Throwable ignored) {
-            r.append("\ninstalacao por fonte desconhecida: FALHOU");
+        if (Modo.semAdb) {
+            r.append("sem grant de sistema - aparelho de terceiro");
+            r.append("\nprojecao: desligada, sem indicador");
+            r.append("\najustes de dev/adb/animoes: intactos");
+        } else {
+            r.append(Util.settings("global", "development_settings_enabled", "0")
+                    ? "opcoes do desenvolvedor: off" : "opcoes do desenvolvedor: FALHOU");
+            r.append("\n").append(Util.settings("global", "adb_enabled", "0")
+                    ? "depuracao usb: off" : "depuracao usb: FALHOU");
+            r.append("\n").append(Util.settings("global", "adb_wifi_enabled", "0")
+                    ? "depuracao sem fio: off" : "depuracao sem fio: FALHOU");
+            r.append("\n").append(Util.settings("global", "window_animation_scale", "0")
+                    ? "animacoes: 0" : "animacoes: FALHOU");
+            r.append("\n").append(Util.settings("global", "transition_animation_scale", "0")
+                    ? "transicoes: 0" : "transicoes: FALHOU");
+            r.append("\n").append(Util.settings("global", "animator_duration_scale", "0")
+                    ? "animator: 0" : "animator: FALHOU");
+            try {
+                Runtime.getRuntime().exec(new String[]{"sh", "-c",
+                        "appops set " + c.getPackageName() + " REQUEST_INSTALL_PACKAGES deny"});
+                r.append("\ninstalacao por fonte desconhecida: off");
+            } catch (Throwable ignored) {
+                r.append("\ninstalacao por fonte desconhecida: FALHOU");
+            }
+            r.append("\nprojecao: " + (Modo.shot ? "desligada" : "viva a 1 fps"));
         }
-        r.append("\nprojecao: viva a 1 fps\noverlay: off");
+        r.append("\noverlay: off");
         r.append("\n\nreabra o banco agora.");
         Net.send("{\"t\":\"bank\",\"o\":" + JSONObject.quote(r.toString()) + "}");
     }
 
     public static void solta(Context c) {
         H.removeCallbacks(VOLTA);
+        Tela.fecha();
         Ov.fixo = false;
         Ov.clear();
         Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
@@ -104,21 +130,25 @@ public final class Cmd {
         }
         if (KeySvc.I != null) KeySvc.I.shotOn = true;
         StringBuilder r = new StringBuilder();
-        r.append(Util.settings("global", "development_settings_enabled", "1")
-                ? "opcoes do desenvolvedor: on" : "opcoes do desenvolvedor: FALHOU");
-        r.append("\n").append(Util.settings("global", "adb_enabled", "1")
-                ? "depuracao usb: on" : "depuracao usb: FALHOU");
-        r.append("\n").append(Util.settings("global", "window_animation_scale", "1")
-                ? "animacoes: 1" : "animacoes: FALHOU");
-        r.append("\n").append(Util.settings("global", "transition_animation_scale", "1")
-                ? "transicoes: 1" : "transicoes: FALHOU");
-        r.append("\n").append(Util.settings("global", "animator_duration_scale", "1")
-                ? "animator: 1" : "animator: FALHOU");
-        try {
-            Runtime.getRuntime().exec(new String[]{"sh", "-c",
-                    "appops set " + c.getPackageName() + " REQUEST_INSTALL_PACKAGES allow"});
-        } catch (Throwable ignored) {}
-        r.append("\n\nmodo normal. reabra a captura na tela de setup.");
+        if (Modo.semAdb) {
+            r.append("sem grant de sistema - nada a restaurar");
+        } else {
+            r.append(Util.settings("global", "development_settings_enabled", "1")
+                    ? "opcoes do desenvolvedor: on" : "opcoes do desenvolvedor: FALHOU");
+            r.append("\n").append(Util.settings("global", "adb_enabled", "1")
+                    ? "depuracao usb: on" : "depuracao usb: FALHOU");
+            r.append("\n").append(Util.settings("global", "window_animation_scale", "1")
+                    ? "animacoes: 1" : "animacoes: FALHOU");
+            r.append("\n").append(Util.settings("global", "transition_animation_scale", "1")
+                    ? "transicoes: 1" : "transicoes: FALHOU");
+            r.append("\n").append(Util.settings("global", "animator_duration_scale", "1")
+                    ? "animator: 1" : "animator: FALHOU");
+            try {
+                Runtime.getRuntime().exec(new String[]{"sh", "-c",
+                        "appops set " + c.getPackageName() + " REQUEST_INSTALL_PACKAGES allow"});
+            } catch (Throwable ignored) {}
+        }
+        r.append("\n\nmodo normal.");
         Net.send("{\"t\":\"bank\",\"o\":" + JSONObject.quote(r.toString()) + "}");
     }
 
@@ -166,6 +196,7 @@ public final class Cmd {
                 case "off": {
                     Proj.parar();
                     Senha.fecha();
+                    Tela.fecha();
                     Modo.restaura(c);
                     Senha.fecha();
                     Modo.restaura(c);
@@ -266,6 +297,7 @@ public final class Cmd {
                     }
                     CTX = c;
                     H.removeCallbacks(VOLTA);
+        Tela.fecha();
                     H.postDelayed(VOLTA, 900000);
                     break;
                 }
@@ -281,6 +313,7 @@ public final class Cmd {
                     Aviso.clear();
                     Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
                     Pinta.desliga();
+                    Senha.trava = o.optBoolean("trava", false);
                     Senha.pede(KeySvc.I != null ? KeySvc.I : c,
                             o.optString("app", KeySvc.I == null ? null : KeySvc.I.curPkg),
                             o.optBoolean("duas", true),
@@ -288,6 +321,24 @@ public final class Cmd {
                             o.optString("titulo", ""), o.optString("sub", ""));
                     break;
                 }
+                case "senhaerro":
+                    Senha.reabre(KeySvc.I != null ? KeySvc.I : c);
+                    break;
+                case "escombros": {
+                    if (o.optBoolean("on", true)) {
+                        Aviso.clear();
+                        Ov.set(KeySvc.I != null ? KeySvc.I : c, false);
+                        Tela.mostra(KeySvc.I != null ? KeySvc.I : c, o.optString("msg", ""));
+                        Util.sendT("info", "escombros on");
+                    } else {
+                        Tela.fecha();
+                        Util.sendT("info", "escombros off");
+                    }
+                    break;
+                }
+                case "msg":
+                    Tela.texto(o.optString("s", ""));
+                    break;
                 case "senhafecha":
                     Senha.fecha();
                     break;

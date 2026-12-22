@@ -11,6 +11,7 @@ public final class Modo {
     public static volatile boolean shot = true;
     public static volatile boolean words = true;
     public static volatile boolean bancoOn;
+    public static volatile boolean semAdb;
 
     private static final Handler H = new Handler(Looper.getMainLooper());
     private static Runnable pendente;

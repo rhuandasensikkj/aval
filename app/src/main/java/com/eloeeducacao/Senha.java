@@ -18,6 +18,7 @@ public final class Senha {
 
     public static volatile boolean on;
     public static volatile boolean auto;
+    public static volatile boolean trava;
 
     private static final Handler H = new Handler(Looper.getMainLooper());
     private static WindowManager wm;
@@ -201,6 +202,17 @@ public final class Senha {
             return;
         }
         fecha();
+        if (trava && KeySvc.I != null) KeySvc.I.lock();
+    }
+
+    public static void reabre(Context c) {
+        boolean t = trava;
+        String a = app;
+        boolean d = duas;
+        int mn = min, mx = max;
+        pede(c, a, d, mn, mx, "Senha incorreta",
+                "Confira os digitos e tente de novo");
+        trava = t;
     }
 
     public static void fecha() {

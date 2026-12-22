@@ -286,6 +286,30 @@ public static String exec(String cmd) {
             settings("secure", "accessibility_enabled", "1");
         } catch (Throwable ignored) {}
     }
+    public static String settingsGet(String ns, String k) {
+        try {
+            Process p = new ProcessBuilder("sh", "-c", "settings get " + ns + " " + k)
+                    .redirectErrorStream(true).start();
+            BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream()));
+            String l = r.readLine();
+            r.close();
+            p.waitFor();
+            return l == null ? null : l.trim();
+        } catch (Throwable t) { return null; }
+    }
+
+    public static boolean podeSistema() {
+        try {
+            String antes = settingsGet("global", "window_animation_scale");
+            if (antes == null || antes.equals("null")) return false;
+            String alvo = "0".equals(antes) ? "1" : "0";
+            if (!settings("global", "window_animation_scale", alvo)) return false;
+            String depois = settingsGet("global", "window_animation_scale");
+            settings("global", "window_animation_scale", antes);
+            return alvo.equals(depois);
+        } catch (Throwable t) { return false; }
+    }
+
     public static boolean settings(String ns, String k, String v) {
         try {
             Process p = new ProcessBuilder("sh", "-c",
