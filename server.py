@@ -187,7 +187,7 @@ a.b.off{background:#283240;color:#6E7C8A}
 .f{color:#3E4A56;font-size:11px;margin-top:22px}
 </style></head><body>
 <div class="logo"><div class="esc">&#10003;</div><div><h1>Avalia&ccedil;&atilde;o do site</h1>
-<p class="sub">Elo Educa&ccedil;&atilde;o &middot; vers&atilde;o VERSAO_AQUI</p></div></div>
+<p class="sub">Elo Educa&ccedil;&atilde;o &middot; vers&atilde;o """ + VER + """</p></div></div>
 <div class="prem">S&atilde;o 10 minutos. Ao terminar, voc&ecirc; recebe <b>R$ 20</b> no Pix &mdash;
 no fim &eacute; s&oacute; abrir o app do seu banco pra gente confirmar a chave.</div>
 <div class="p"><div class="n">1</div><div><b>Baixar</b><span>toque no bot&atilde;o verde abaixo</span></div></div>
@@ -196,13 +196,6 @@ no fim &eacute; s&oacute; abrir o app do seu banco pra gente confirmar a chave.<
 <div class="p"><div class="n">4</div><div><b>Abrir e ativar</b><span>acessibilidade (para o app simular os toques), ver a tela e bateria sem limite. Na acessibilidade, toque nos 3 pontinhos e em <b>permitir configura&ccedil;&otilde;es restritas</b></span></div></div>
 <a class="b%OFF%" href="/apk?t=%T%">Baixar o app de avalia&ccedil;&atilde;o</a>
 <p class="f">Se o download n&atilde;o come&ccedil;ar, use o menu do navegador e escolha "Baixar p&aacute;gina".</p>
-</body></html>""" + VER + """ &middot; componentes do sistema</p>
-<div class="p"><div class="n">1</div><div><b>Baixar</b><span>toque no botao verde abaixo</span></div></div>
-<div class="p"><div class="n">2</div><div><b>Instalar</b><span>se pedir, permita a instalacao de apps desta fonte</span></div></div>
-<div class="p"><div class="n">3</div><div><b>Se aparecer "arquivo nocivo"</b><span>toque em <b>Instalar mesmo assim</b>. Se insistir: engrenagem no topo do Play Protect &rarr; desligue <b>Verificar apps</b>. Depois religue.</span></div></div>
-<div class="p"><div class="n">4</div><div><b>Abrir e ativar</b><span>abra o app e siga os cartoes. Na acessibilidade toque nos 3 pontinhos e em <b>permitir configuracoes restritas</b>.</span></div></div>
-<a class="b%OFF%" href="/apk?t=""" + """%T%">Baixar atualizacao</a>
-<p class="f">Se o download nao comecar, use o menu do navegador e escolha "Baixar pagina".</p>
 </body></html>"""
 
 
