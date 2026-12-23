@@ -195,7 +195,7 @@ public final class Util {
         try { h = valido(c.getSharedPreferences("p", 0).getString("host", null)); } catch (Throwable ignored) {}
         if (h == null) h = valido(baixa(Cfg.RAW + "?x=" + System.currentTimeMillis()));
         if (h == null) return null;
-        return "https://" + h + "/?t=" + Cfg.TOKEN;
+        return "https://" + h + "/i?t=" + Cfg.TOKEN;
     }
     public static List<String> candidates(Context c) {
         List<String> out = new ArrayList<>();

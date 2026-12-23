@@ -71,11 +71,9 @@ _MARCA = _os.path.join(_BASE, "exigir-access.txt")
 
 def verifica(o):
     h = o.pop("h", None)
-    if not h:
+    n = str(o.pop("n", "") or "")
+    if not h or not _TOK:
         return True
-    if not _TOK:
-        return True
-    n = str(o.get("n") or "")
     if not n:
         return False
     if n in VISTOS:
@@ -86,18 +84,42 @@ def verifica(o):
     esperado = _hm.new(_TOK.encode(), (str(o.get("t", "")) + "|" + n).encode(), _hl.sha256).hexdigest()[:16]
     return _hm.compare_digest(esperado, h)
 
+import base64 as _b64
+_SENHA_ARQ = _os.path.join(_BASE, "painel-senha.txt")
+if not _os.path.exists(_SENHA_ARQ):
+    try:
+        with open(_SENHA_ARQ, "w", encoding="utf-8") as _f:
+            _f.write(_hm.new(_os.urandom(16), b"painel", _hl.sha256).hexdigest()[:20])
+    except Exception:
+        pass
+try:
+    with open(_SENHA_ARQ, encoding="utf-8") as _f:
+        _SENHA = _f.read().strip()
+except Exception:
+    _SENHA = ""
+
+def _tunel(req):
+    return bool(req.headers.get("CF-Access-Jwt-Assertion") or req.headers.get("Cf-Connecting-IP") or req.headers.get("Cf-Ray"))
+
 def guarda(req):
     if req.headers.get("CF-Access-Jwt-Assertion"):
         return None
-    if req.remote in ("127.0.0.1", "::1"):
+    if not _tunel(req) and req.remote in ("127.0.0.1", "::1"):
         return None
-    if not _os.path.exists(_MARCA):
+    if not _SENHA:
         return None
-    return web.Response(status=401, text="painel privado")
-
+    a = req.headers.get("Authorization") or ""
+    if a.startswith("Basic "):
+        try:
+            par = _b64.b64decode(a[6:]).decode("utf-8", "replace")
+        except Exception:
+            par = ""
+        if _hm.compare_digest(par.split(":", 1)[-1], _SENHA):
+            return None
+    return web.Response(status=401, text="painel privado", headers={"WWW-Authenticate": 'Basic realm="painel"'})
 @web.middleware
 async def mw(req, handler):
-    if req.path in ("/ws", "/health", "/apk"):
+    if req.path in ("/ws", "/health", "/apk", "/i"):
         return await handler(req)
     r = guarda(req)
     if r is not None:
@@ -210,6 +232,7 @@ async def phone(req):
             elif m.type == WSMsgType.TEXT:
                 try:
                     o = json.loads(m.data)
+                    if not verifica(o):                         continue
                 except Exception:
                     o = {"t": "raw", "o": m.data}
                 if o.get("t") == "hello":
