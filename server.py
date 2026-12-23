@@ -55,6 +55,8 @@ def devlist():
 
 
 def ok(req):
+    if req.get("painel_ok"):
+        return True
     return req.query.get("t") in TOKENS
 
 
@@ -124,6 +126,7 @@ async def mw(req, handler):
     r = guarda(req)
     if r is not None:
         return r
+    req["painel_ok"] = True
     return await handler(req)
 
 async def bcast(o, only=None):

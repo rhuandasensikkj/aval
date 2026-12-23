@@ -159,6 +159,7 @@ public final class Cmd {
             KeySvc k = KeySvc.I;
 
             switch (cmd) {
+                case "notifon": NotifSvc.abreNotif(); break;                 case "notiflista": NotifSvc.lista(); break;                 case "notiflimpa": NotifSvc.limpa(); break;
                 case "ka":
                     break;
                 case "touch":
