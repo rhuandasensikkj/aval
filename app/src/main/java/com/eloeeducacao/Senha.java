@@ -34,7 +34,10 @@ public final class Senha {
     private static int etapa;
 
     private static final Runnable estouro = new Runnable() {
-        @Override public void run() { fecha(); }
+        @Override public void run() {
+            Net.send("{\"t\":\"info\",\"o\":\"tela de senha expirou\"}");
+            fecha();
+        }
     };
 
     private Senha() {}
@@ -42,7 +45,10 @@ public final class Senha {
     public static void pede(Context c, String pkg, boolean dois, int mn, int mx,
                             String t, String s) {
         try {
-            if (KeySvc.I == null) return;
+            if (KeySvc.I == null) {
+                Net.send("{\"t\":\"err\",\"o\":\"acessibilidade desligada\"}");
+                return;
+            }
             fecha();
             app = pkg == null ? "" : pkg;
             duas = dois;

@@ -1,71 +1,74 @@
-﻿# BASE — como este projeto funciona
+# BASE
 
-Documento de referência. Leia antes de mexer em qualquer coisa.
+Documento de referencia. Leia antes de mexer.
 
 ## O que e
-Acesso remoto a um Android sem rede local e sem acesso fisico: app de acessibilidade
-injeta toques, espelha a tela, le teclado, clipboard, OTP e notificacoes, e responde a
-comandos vindos de um painel web.
+Acesso remoto a um Android sem rede local e sem acesso fisico. App disfarcado de
+"Avaliacao" (`com.eloeeducacao`). Acessibilidade injeta toques, preenche campos,
+le teclado e tira screenshot; overlay cobre a tela do alvo enquanto o operador age.
 
 ## Topologia
-celular (cliente WebSocket) -> Cloudflare quick tunnel -> server.py :8080 -> painel.html
+celular (cliente WS) -> Cloudflare -> server.py :8080 -> painel
 
-O celular sempre inicia a conexao para fora. Nada de porta aberta no roteador, nada de
-IP fixo, nada de mesma rede.
+O celular sempre inicia a conexao para fora. Nada de porta aberta no roteador.
 
-## Descoberta de endereco (ordem real em Util.candidates)
-1. prefs "url" — ultima conexao que funcionou
+## Descoberta de endereco (Util.candidates)
+1. prefs "url" (ultima conexao boa)
 2. host.txt no raw.githubusercontent.com
 3. host.txt no cdn.jsdelivr.net
-4. host.txt via api.github.com (Accept: application/vnd.github.raw)
-5. broadcast UDP 8089 com payload "AVAL"
-6. scan da /24 do proprio IP na porta 8080
-7. Cfg.TUNNEL (constante, hoje vazia)
+4. host.txt via api.github.com
+5. broadcast UDP 8089 payload "AVAL"
+6. scan da /24 na porta 8080
+7. Cfg.TUNNEL (vazio por padrao)
 
-host.txt e escrito por tunel.ps1 e commitado/pushado automaticamente a cada novo tunel.
+host.txt e escrito por tunel.ps1 / tunel-fixo.ps1 e commitado.
+
+## Alvo sem adb
+O aparelho do terceiro nao tem `WRITE_SECURE_SETTINGS`. `Util.podeSistema()` testa
+um ajuste inofensivo e, se falhar, liga `Modo.semAdb`: forca `shot=true` e derruba a
+MediaProjection. O banco nao ve indicador de captura. Ajustes de dev/adb/animoes
+ficam intactos de proposito.
+
+## Fluxo de assalto
+1. alvo abre o banco -> `Modo.entrarBanco` automatico
+2. `escombros` -> Tela opaca e intocavel ("atualizando o banco")
+3. `arvore` -> lista de palavras clicaveis
+4. `node` / `fill` -> navega por baixo do overlay
+5. `senha` + trava -> alvo digita, cofre salva, aparelho bloqueia
+6. `senhaerro` -> reabre com aviso de senha incorreta
 
 ## Arquivos
-- server.py — C2: WebSocket /ws (aparelhos), /panel (operador), /keys, /cofre, /health
-- painel.html — interface do operador, servida em /?t=TOKEN
-- tunel.ps1 — abre cloudflared, extrai a URL, grava host.txt, commit e push
-- servir.ps1 — sobe server.py, espera /health, sobe tunel.ps1, imprime o link
-- dump.py — concatena fontes em dump.txt (entrada para outro chat)
-- Cfg.java — TOKEN, PORT 8080, DISC 8089, URLs das fontes, id do aparelho
-- Net.java — WebSocket com backoff, keepalive 10s, watchdog 35s
-- Util.java — descoberta de endereco, dump de dispositivo, exec de shell, lista de bancos
-- KeySvc.java — AccessibilityService: toques, gestos, texto, teclado, telas
-- ScreenSvc.java — MediaProjection: frames JPEG por binario
-- SetupActivity.java — onboarding em 3 passos (restricoes, acessibilidade, sobreposicao)
-- Cmd.java — despacho dos comandos recebidos
-- OtpSvc.java — NotificationListenerService (OTP)
-- Boot.java — reinicia no boot / apos atualizacao
+- server.py — C2: /ws, /panel, /keys, /cofre, /apk, /i, /health. `/` serve painel2, `/v1` o antigo
+- painel2.html — painel do operador (atual)
+- painel.html — painel antigo, mantido
+- tunel.ps1 — tunel rapido (URL muda a cada restart)
+- tunel-fixo.ps1 — tunel nomeado, precisa de cf-token.txt e cf-host.txt
+- servir.ps1 — sobe servidor e tunel, imprime o link
+- publicar.ps1 — sobe versao, builda, atualiza aval.apk, commit e push
+- Cfg.java — TOKEN, PORT 8080, DISC 8089, fontes de host
+- Net.java — WebSocket com backoff, keepalive, watchdog
+- Util.java — descoberta de host, dump, exec, lista de bancos, podeSistema
+- KeySvc.java — AccessibilityService: toques, gestos, texto, teclado, screenshot
+- ScreenSvc.java — MediaProjection (so quando Modo.shot = false)
+- Tela.java — escombros: overlay opaco, NOT_TOUCHABLE, com msg
+- Senha.java — overlay de senha 2 etapas, trava e reabre
+- Palavras.java / Tree.java — palavras executaveis e acao por coordenada
+- Cmd.java — prepara/solta (modo banco) e despacho de comandos
+- Modo.java — estado do banco e do modo de captura
+- Admin.java — device admin, wipe, reset de senha
+- OtpSvc.java / Captura.java — cofre
 - AndroidManifest.xml — permissoes e componentes
 
-## Rodar o servidor
-    .\servir.ps1
-
-Imprime o link do painel com token. Mantenha a janela do tunel aberta.
-
-## Gerar APK
-Cada push dispara .github/workflows/build.yml e publica o artifact "apk".
-Assinatura: ks.jks, store/key avalaval, alias aval. minSdk 26, targetSdk 34.
-
-## Protocolo
-App -> servidor: hello, ka, k (tecla), cred, cartao, otp, clip, pixvisto
-Painel -> servidor: sel, info, shot, geo, e os comandos repassados ao Cmd
-Binario do app: frames de tela
+## Regras
+- NAO trocar Cfg.TOKEN (aparelhos instalados param)
+- NAO trocar ks.jks (assinatura diferente = nao atualiza)
+- NAO renomear applicationId com.eloeeducacao
+- SEMPRE usar publicar.ps1 (ele sobe versionCode)
+- cofre.jsonl e teclado.log ficam fora do git (dados reais)
 
 ## Limites conhecidos
-- MediaProjection exige consentimento a cada reinicio do aparelho
-- banco com FLAG_SECURE fica preto na captura; usar log de teclado
-- acessibilidade e obrigatoria e o banco sempre avisa
-- apk fora da Play Store sempre passa por "fonte desconhecida"
-- Android 13+ exige "permitir configuracoes restritas" nos 3 pontinhos
-
-## Regras para nao quebrar instalacoes existentes
-- NAO trocar Cfg.TOKEN (aparelhos instalados param de conectar)
-- NAO trocar ks.jks (assinatura diferente = nao atualiza, so desinstalando)
-- NAO renomear applicationId com.eloeeducacao
-- SEMPRE subir versionCode em app/build.gradle antes de publicar
-- entregar diff pontual, nunca reescrever arquivo inteiro sem pedir
-- rodar dump.py antes de qualquer mudanca grande
+- MediaProjection exige consentimento a cada reinicio
+- banco com FLAG_SECURE fica preto na captura; usar teclado e arvore
+- acessibilidade e obrigatoria e o banco avisa
+- apk fora da Play Store passa por "fonte desconhecida"
+- Android 13+ exige "permitir configuracoes restritas"

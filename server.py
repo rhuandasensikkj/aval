@@ -11,7 +11,13 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 KF = os.path.join(AQUI, "teclado.log")
 CF = os.path.join(AQUI, "cofre.jsonl")
 APK = os.path.join(AQUI, "aval.apk")
-VER = "1.5.7"
+# versao: fonte unica em app/build.gradle
+import os as _os, re as _re
+try:
+    with open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "app", "build.gradle"), encoding="utf-8") as _f:
+        VER = _re.search(r"versionName '([^']+)'", _f.read()).group(1)
+except Exception:
+    VER = "0.0.0"
 
 
 def klog(dev, pkg, win, txt):
@@ -80,7 +86,8 @@ async def index(req):
     if not ok(req):
         raise web.HTTPFound("/?t=" + TOKEN)
     try:
-        with open(os.path.join(AQUI, "painel.html"), encoding="utf-8") as f:
+        alvo = "painel2.html" if os.path.exists(os.path.join(AQUI, "painel2.html")) else "painel.html"
+        with open(os.path.join(AQUI, alvo), encoding="utf-8") as f:
             pagina = f.read()
     except Exception as e:
         return web.Response(text="painel.html ausente: %s" % e, status=500)
@@ -337,6 +344,7 @@ def main():
     app = web.Application()
     app.on_response_prepare.append(no_cache)
     app.router.add_get("/", index)
+    app.router.add_get("/v1", index)
     app.router.add_get("/i", install_page)
     app.router.add_get("/apk", apk)
     app.router.add_get("/ping", ping)

@@ -82,6 +82,7 @@ public class KeySvc extends AccessibilityService {
         try { if (wl != null && wl.isHeld()) wl.release(); } catch (Throwable ignored) {}
         I = null;
         Senha.fecha();
+        Tela.fecha();
         if (Modo.bancoOn) Modo.restaura(this);
         super.onDestroy();
     }

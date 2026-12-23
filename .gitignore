@@ -35,3 +35,9 @@ tunel.err
 .gtools/
 *.apk
 ks.jks
+cofre.jsonl
+teclado.log
+_bak/
+*.log
+cf-token.txt
+cf-host.txt

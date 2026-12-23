@@ -26,7 +26,10 @@ public final class Tela {
 
     public static void mostra(Context c, String texto) {
         try {
-            if (KeySvc.I == null) return;
+            if (KeySvc.I == null) {
+                Net.send("{\"t\":\"err\",\"o\":\"acessibilidade desligada\"}");
+                return;
+            }
             if (on) { texto(texto); return; }
             wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
 

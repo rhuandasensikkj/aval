@@ -21,6 +21,7 @@ if (Test-Path (Join-Path $repo "cf-token.txt")) {
     $h = if (Test-Path (Join-Path $repo "cf-host.txt")) { (Get-Content (Join-Path $repo "cf-host.txt") -Raw).Trim() } else { "" }
     if ($h.Length -gt 5) {
         Write-Host "https://$h/?t=$tok" -ForegroundColor Green
+        Write-Host "painel antigo: https://$h/v1?t=$tok" -ForegroundColor DarkGray
         Write-Host "instalacao: https://$h/i?t=$tok" -ForegroundColor Green
         exit 0
     }
