@@ -70,7 +70,8 @@ public final class Net {
                 }
             };
             w.setConnectionLostTimeout(25);
-            w.connect();
+            w.addHeader("X-Token", Cfg.TOKEN);
+        w.connect();
             if (!latch.await(6, TimeUnit.SECONDS) || !up.get()) {
                 try { w.close(); } catch (Throwable ignored) {}
                 return false;
@@ -108,6 +109,7 @@ public final class Net {
     }
 
     public static void send(String s) {
+        s = Sig.assina(s);
         try {
             WebSocketClient w = ws;
             if (w != null && w.isOpen()) w.send(s);

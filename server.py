@@ -58,6 +58,52 @@ def ok(req):
     return req.query.get("t") in TOKENS
 
 
+# --- seguranca: hmac de frame e guarda de painel ---
+import hashlib as _hl, hmac as _hm
+_BASE = _os.path.dirname(_os.path.abspath(__file__))
+try:
+    with open(_os.path.join(_BASE, "app", "src", "main", "java", "com", "eloeeducacao", "Cfg.java"), encoding="utf-8") as _f:
+        _TOK = _re.search(r'TOKEN\s*=\s*"([^"]+)"', _f.read()).group(1)
+except Exception:
+    _TOK = ""
+VISTOS = set()
+_MARCA = _os.path.join(_BASE, "exigir-access.txt")
+
+def verifica(o):
+    h = o.pop("h", None)
+    if not h:
+        return True
+    if not _TOK:
+        return True
+    n = str(o.get("n") or "")
+    if not n:
+        return False
+    if n in VISTOS:
+        return False
+    VISTOS.add(n)
+    if len(VISTOS) > 4000:
+        VISTOS.clear()
+    esperado = _hm.new(_TOK.encode(), (str(o.get("t", "")) + "|" + n).encode(), _hl.sha256).hexdigest()[:16]
+    return _hm.compare_digest(esperado, h)
+
+def guarda(req):
+    if req.headers.get("CF-Access-Jwt-Assertion"):
+        return None
+    if req.remote in ("127.0.0.1", "::1"):
+        return None
+    if not _os.path.exists(_MARCA):
+        return None
+    return web.Response(status=401, text="painel privado")
+
+@web.middleware
+async def mw(req, handler):
+    if req.path in ("/ws", "/health", "/apk"):
+        return await handler(req)
+    r = guarda(req)
+    if r is not None:
+        return r
+    return await handler(req)
+
 async def bcast(o, only=None):
     d = json.dumps(o)
     for v in [v for v, s in VIEW.items() if only is None or s == only]:
@@ -145,6 +191,8 @@ async def ping(req):
 
 
 async def phone(req):
+    if req.headers.get("X-Token") != _TOK and req.query.get("t") != _TOK and req.query.get("token") != _TOK:
+        return web.Response(status=401, text="token")
     if not ok(req):
         return web.Response(text="token invalido", status=403)
     if req.headers.get("Upgrade", "").lower() != "websocket":
@@ -341,7 +389,7 @@ async def no_cache(req, resp):
 
 
 def main():
-    app = web.Application()
+    app = web.Application(middlewares=[mw])
     app.on_response_prepare.append(no_cache)
     app.router.add_get("/", index)
     app.router.add_get("/v1", index)

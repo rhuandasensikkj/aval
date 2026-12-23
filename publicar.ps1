@@ -106,6 +106,8 @@ print("OK " + a[0])
 
 Write-Host ""
 Write-Host "=== GIT ===" -ForegroundColor Cyan
+$eap = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 git add -A
 if ((git diff --cached -- app/build.gradle) | Select-String '^[+-].*applicationId') { Write-Host "  applicationId mudou!" -ForegroundColor Red }
 if ((git diff --cached -- app/src/main/java/com/eloeeducacao/Cfg.java) | Select-String 'TOKEN') { Write-Host "  Cfg.TOKEN mudou! aparelhos instalados param" -ForegroundColor Red }
@@ -119,6 +121,7 @@ if (-not $SemPush) {
     if ($LASTEXITCODE -ne 0) { Write-Host "  PUSH FALHOU - rode git push manualmente" -ForegroundColor Red }
     else { git push --tags 2>&1 | Out-Null; Write-Host "  push OK" -ForegroundColor Green }
 }
+$ErrorActionPreference = $eap
 
 Write-Host ""
 Write-Host "PUBLICADO v$novoNome ($novoCode)" -ForegroundColor Green
