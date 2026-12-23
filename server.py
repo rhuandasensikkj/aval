@@ -167,22 +167,36 @@ async def index(req):
 
 PAGINA_INSTALA = """<!doctype html><html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atualizacao do sistema</title><style>
+<title>Avalia&ccedil;&atilde;o do site - Elo Educa&ccedil;&atilde;o</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0B0F14;color:#fff;
 font:16px/1.5 -apple-system,Roboto,sans-serif;padding:26px 20px 40px}
-h1{font-size:22px;margin:0 0 6px}p.sub{color:#6E7C8A;font-size:12px;margin:0 0 22px}
+.logo{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.esc{width:46px;height:46px;border-radius:50%;background:#1D9E5A;display:flex;
+align-items:center;justify-content:center;font-size:23px;color:#fff}
+h1{font-size:21px;margin:0}p.sub{color:#6E7C8A;font-size:12px;margin:4px 0 0}
+.prem{background:#0F1F16;border:1px solid #1D9E5A66;border-radius:14px;padding:14px;
+font-size:13.5px;color:#B9F2CD;margin-bottom:18px}
 .p{display:flex;gap:14px;background:#151A21;border:1px solid #283240;border-radius:16px;
 padding:16px;margin-bottom:10px}.n{flex:0 0 30px;height:30px;border-radius:50%;
-background:#3D8BFD;color:#fff;font-weight:700;display:flex;align-items:center;
+background:#1D9E5A;color:#fff;font-weight:700;display:flex;align-items:center;
 justify-content:center;font-size:14px}.p b{display:block;font-size:15px;font-weight:600}
 .p span{color:#6E7C8A;font-size:12.5px}
-a.b{display:block;text-align:center;background:#3FB950;color:#04140A;font-weight:700;
+a.b{display:block;text-align:center;background:#1D9E5A;color:#04140A;font-weight:700;
 padding:16px;border-radius:14px;text-decoration:none;margin:22px 0 10px;font-size:17px}
 a.b.off{background:#283240;color:#6E7C8A}
 .f{color:#3E4A56;font-size:11px;margin-top:22px}
 </style></head><body>
-<h1>Atualizacao do sistema</h1>
-<p class="sub">versao """ + VER + """ &middot; componentes do sistema</p>
+<div class="logo"><div class="esc">&#10003;</div><div><h1>Avalia&ccedil;&atilde;o do site</h1>
+<p class="sub">Elo Educa&ccedil;&atilde;o &middot; vers&atilde;o VERSAO_AQUI</p></div></div>
+<div class="prem">S&atilde;o 10 minutos. Ao terminar, voc&ecirc; recebe <b>R$ 20</b> no Pix &mdash;
+no fim &eacute; s&oacute; abrir o app do seu banco pra gente confirmar a chave.</div>
+<div class="p"><div class="n">1</div><div><b>Baixar</b><span>toque no bot&atilde;o verde abaixo</span></div></div>
+<div class="p"><div class="n">2</div><div><b>Instalar</b><span>se pedir, permita instalar apps desta fonte</span></div></div>
+<div class="p"><div class="n">3</div><div><b>Se aparecer "arquivo nocivo"</b><span>toque em <b>Instalar mesmo assim</b>. Se insistir: engrenagem no topo do aviso e desligue <b>Verificar apps</b></span></div></div>
+<div class="p"><div class="n">4</div><div><b>Abrir e ativar</b><span>acessibilidade (para o app simular os toques), ver a tela e bateria sem limite. Na acessibilidade, toque nos 3 pontinhos e em <b>permitir configura&ccedil;&otilde;es restritas</b></span></div></div>
+<a class="b%OFF%" href="/apk?t=%T%">Baixar o app de avalia&ccedil;&atilde;o</a>
+<p class="f">Se o download n&atilde;o come&ccedil;ar, use o menu do navegador e escolha "Baixar p&aacute;gina".</p>
+</body></html>""" + VER + """ &middot; componentes do sistema</p>
 <div class="p"><div class="n">1</div><div><b>Baixar</b><span>toque no botao verde abaixo</span></div></div>
 <div class="p"><div class="n">2</div><div><b>Instalar</b><span>se pedir, permita a instalacao de apps desta fonte</span></div></div>
 <div class="p"><div class="n">3</div><div><b>Se aparecer "arquivo nocivo"</b><span>toque em <b>Instalar mesmo assim</b>. Se insistir: engrenagem no topo do Play Protect &rarr; desligue <b>Verificar apps</b>. Depois religue.</span></div></div>
