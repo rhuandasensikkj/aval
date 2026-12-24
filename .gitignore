@@ -49,3 +49,9 @@ _recon/
 .jdk/
 cf-auto.log
 host.txt
+*.b2
+*.b3
+*.b4
+*.jdk
+.venv*/
+.ngrok/
