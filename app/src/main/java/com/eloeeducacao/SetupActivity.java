@@ -170,6 +170,18 @@ public class SetupActivity extends Activity {
         lista.addView(rodape);
 
         setContentView(sv);
+        extra("Brilho da tela", new Runnable() { @Override public void run() { Perm.brilho(SetupActivity.this); } });
+        extra("Avisos do app", new Runnable() { @Override public void run() {
+            if (Build.VERSION.SDK_INT >= 33) {
+                try { requestPermissions(new String[] { "android.permission.POST_NOTIFICATIONS" }, REQ_PERM); } catch (Throwable ignored) {}
+            } else {
+                try {
+                    Intent ni = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+                    ni.putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                    startActivity(ni);
+                } catch (Throwable ignored) {}
+            }
+        } });
         NetSvc.arranca(this);
         atualiza();
     }
@@ -238,6 +250,11 @@ public class SetupActivity extends Activity {
             } else if (t.startsWith("Bateria")) {
                 PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
                 ok = pm != null && pm.isIgnoringBatteryOptimizations(getPackageName());
+            } else if (t.startsWith("Brilho")) {
+                ok = Settings.System.canWrite(SetupActivity.this);
+            } else if (t.startsWith("Avisos")) {
+                NotificationManager nmv = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+                ok = Build.VERSION.SDK_INT < 33 || (nmv != null && nmv.areNotificationsEnabled());
             } else {
                 ok = checkSelfPermission(Manifest.permission.READ_SMS)
                         == PackageManager.PERMISSION_GRANTED;
@@ -417,5 +434,10 @@ public class SetupActivity extends Activity {
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             c.startActivity(i);
         } catch (Throwable ignored) {}
+    }
+
+    private void ligar(int id, Runnable r) {
+        android.view.View v = findViewById(id);
+        if (v != null) v.setOnClickListener(x -> r.run());
     }
 }
